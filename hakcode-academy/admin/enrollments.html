@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Enrollments | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/enrollment.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>HakCode<span>Academy</span></h2>
+            <p>ADMINISTRATION</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="menu-link">
+                <i class="fas fa-book"></i>
+                <span>Courses</span>
+            </a>
+
+            <a href="student.html" class="menu-link">
+                <i class="fas fa-user-graduate"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="lessons.html" class="menu-link">
+                <i class="fas fa-play-circle"></i>
+                <span>Lessons</span>
+            </a>
+
+            <a href="enrollments.html" class="menu-link active">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Enrollments</span>
+            </a>
+
+            <a href="users.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Users</span>
+            </a>
+
+            <p class="menu-heading">SYSTEM</p>
+
+            <a href="settings.html" class="menu-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="#" class="menu-link logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Manage Enrollments</h2>
+                    <p>Manage student course registrations</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="admin-info">
+                        <h4>Administrator</h4>
+                        <span>System Admin</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- ENROLLMENT CONTENT -->
+        <section class="enrollment-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Enrollments</h1>
+                    <p>View and manage student course registrations.</p>
+                </div>
+
+                <button class="add-enrollment-btn" id="addEnrollmentBtn">
+                    <i class="fas fa-plus"></i>
+                    Add Enrollment
+                </button>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="enrollment-summary">
+
+                <div class="summary-card">
+                    <div class="summary-icon total-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div>
+                        <p>Total Enrollments</p>
+                        <h3 id="totalEnrollments">0</h3>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon pending-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <p>Pending Enrollments</p>
+                        <h3 id="pendingEnrollments">0</h3>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon approved-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p>Approved Enrollments</p>
+                        <h3 id="approvedEnrollments">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="enrollment-toolbar">
+
+                <div class="enrollment-search-box">
+                    <i class="fas fa-search"></i>
+                    <input
+                        type="search"
+                        id="enrollmentSearch"
+                        placeholder="Search by ID, student or course..."
+                    >
+                </div>
+
+                <select id="enrollmentStatusFilter">
+                    <option value="All">All Enrollments</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+            </div>
+
+            <!-- ENROLLMENT TABLE -->
+            <div class="enrollment-table-container">
+
+                <table class="enrollment-table">
+                    <thead>
+                        <tr>
+                            <th>Enrollment ID</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Enrollment Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="enrollmentTableBody"></tbody>
+                </table>
+
+                <div class="empty-enrollments" id="emptyEnrollments">
+                    <i class="fas fa-folder-open"></i>
+                    <p>No enrollments found.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- ADD / EDIT ENROLLMENT MODAL -->
+<div class="enrollment-modal" id="enrollmentModal">
+
+    <div class="enrollment-modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add Enrollment</h2>
+                <p>Enter enrollment information below.</p>
+            </div>
+
+            <button type="button" class="close-modal" id="closeModalBtn"
+                    aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form id="enrollmentForm">
+
+            <input type="hidden" id="editEnrollmentId">
+
+            <!-- SEARCHABLE STUDENT SELECT -->
+            <div class="form-group student-search-group">
+                <label for="studentSearchInput">Search Student</label>
+
+                <div class="student-search-wrapper">
+                    <div class="student-search-input-wrapper">
+                        <i class="fas fa-search"></i>
+
+                        <input
+                            type="search"
+                            id="studentSearchInput"
+                            placeholder="Type student name, ID or email..."
+                            autocomplete="off"
+                            aria-label="Search students"
+                            aria-expanded="false"
+                            aria-controls="studentSearchResults"
+                        >
+                    </div>
+
+                    <input type="hidden" id="studentSelect" required>
+
+                    <div class="student-search-results"
+                         id="studentSearchResults"></div>
+                </div>
+
+                <div class="selected-student" id="selectedStudent">
+                    <div class="selected-student-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+
+                    <div class="selected-student-info">
+                        <strong id="selectedStudentName"></strong>
+                        <span id="selectedStudentDetails"></span>
+                    </div>
+
+                    <button type="button" id="clearStudentBtn"
+                            class="clear-student-btn" title="Change student">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <small class="field-hint">
+                    Search using the student's name, Student ID or email address.
+                </small>
+            </div>
+
+            <!-- COURSE -->
+            <div class="form-group">
+                <label for="courseSelect">Course</label>
+                <select id="courseSelect" required>
+                    <option value="">Select Course</option>
+                </select>
+                <small class="field-hint" id="courseHint"></small>
+            </div>
+
+            <!-- DATE -->
+            <div class="form-group">
+                <label for="enrollmentDate">Enrollment Date</label>
+                <input type="date" id="enrollmentDate" required>
+            </div>
+
+            <!-- STATUS -->
+            <div class="form-group">
+                <label for="enrollmentStatus">Status</label>
+                <select id="enrollmentStatus" required>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelModalBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-enrollment-btn">
+                    <i class="fas fa-save"></i>
+                    Save Enrollment
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+    // =========================================
+    // STORAGE
+    // =========================================
+
+    const STORAGE_KEY = "hakcodeEnrollments";
+    const STUDENTS_KEY = "hakcodeStudents";
+    const COURSES_KEY = "hakcodeCourses";
+
+    function readStorage(key) {
+        try {
+            const data = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(data) ? data : [];
+        } catch (error) {
+            console.error("Could not read storage:", key, error);
+            return [];
+        }
+    }
+
+    let enrollments = readStorage(STORAGE_KEY);
+
+    // Convert old status values to the new status system.
+    enrollments = enrollments.map(item => {
+        let status = item.status || "Pending";
+
+        if (status === "Active") status = "Approved";
+        if (status === "Inactive") status = "Rejected";
+
+        return { ...item, status };
+    });
+
+    // Save migrated records.
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(enrollments));
+
+
+    // =========================================
+    // ELEMENTS
+    // =========================================
+
+    const enrollmentModal = document.getElementById("enrollmentModal");
+    const enrollmentForm = document.getElementById("enrollmentForm");
+    const enrollmentTableBody = document.getElementById("enrollmentTableBody");
+    const emptyEnrollments = document.getElementById("emptyEnrollments");
+
+    const studentSearchInput = document.getElementById("studentSearchInput");
+    const studentSearchResults = document.getElementById("studentSearchResults");
+    const studentSelect = document.getElementById("studentSelect");
+
+    const selectedStudent = document.getElementById("selectedStudent");
+    const selectedStudentName = document.getElementById("selectedStudentName");
+    const selectedStudentDetails = document.getElementById("selectedStudentDetails");
+
+    const courseSelect = document.getElementById("courseSelect");
+    const courseHint = document.getElementById("courseHint");
+
+    const enrollmentDate = document.getElementById("enrollmentDate");
+    const enrollmentStatus = document.getElementById("enrollmentStatus");
+    const editEnrollmentId = document.getElementById("editEnrollmentId");
+
+    const enrollmentSearch = document.getElementById("enrollmentSearch");
+    const enrollmentStatusFilter = document.getElementById("enrollmentStatusFilter");
+
+
+    // =========================================
+    // DATA HELPERS
+    // =========================================
+
+    function getStudents() {
+        return readStorage(STUDENTS_KEY);
+    }
+
+    function getCourses() {
+        return readStorage(COURSES_KEY);
+    }
+
+    function getStudentName(student) {
+        return student.name ||
+               student.fullName ||
+               student.studentName ||
+               student.full_name ||
+               "Unnamed Student";
+    }
+
+    function getStudentEmail(student) {
+        return student.email ||
+               student.emailAddress ||
+               student.studentEmail ||
+               student.email_address ||
+               "";
+    }
+
+    function getStudentCode(student, index) {
+        return String(
+            student.studentCode ||
+            student.studentId ||
+            student.registrationNumber ||
+            student.registrationNo ||
+            student.id ||
+            `Student-${index + 1}`
+        );
+    }
+
+    function getStudentId(student, index) {
+        return String(
+            student.id ??
+            student.studentCode ??
+            student.studentId ??
+            student.registrationNumber ??
+            index
+        );
+    }
+
+    function getCourseName(course) {
+        return course.courseName ||
+               course.title ||
+               course.name ||
+               "Unnamed Course";
+    }
+
+    function getCourseId(course, index) {
+        return String(
+            course.id ??
+            course.courseCode ??
+            course.code ??
+            index
+        );
+    }
+
+    function getEnrollmentStatus(status) {
+        if (status === "Active") return "Approved";
+        if (status === "Inactive") return "Rejected";
+
+        return status || "Pending";
+    }
+
+    function saveEnrollments() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(enrollments));
+    }
+
+    function generateEnrollmentId() {
+        const highest = enrollments.reduce((max, item) => {
+            const number = Number(
+                String(item.enrollmentCode || "").replace("HCA-ENR-", "")
+            );
+
+            return Math.max(max, Number.isFinite(number) ? number : 0);
+        }, 0);
+
+        return "HCA-ENR-" + String(highest + 1).padStart(4, "0");
+    }
+
+    function findStudent(id) {
+        return getStudents().find((student, index) =>
+            getStudentId(student, index) === String(id)
+        );
+    }
+
+    function findStudentName(id) {
+        const students = getStudents();
+
+        const student = students.find((item, index) =>
+            getStudentId(item, index) === String(id)
+        );
+
+        return student ? getStudentName(student) : "Unknown Student";
+    }
+
+    function findCourseName(id) {
+        const courses = getCourses();
+
+        const course = courses.find((item, index) =>
+            getCourseId(item, index) === String(id)
+        );
+
+        return course ? getCourseName(course) : String(id || "Unknown Course");
+    }
+
+    function formatDate(date) {
+        if (!date) return "-";
+
+        const parts = date.split("-");
+        if (parts.length !== 3) return date;
+
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+
+    // =========================================
+    // SEARCHABLE STUDENT DROPDOWN
+    // =========================================
+
+    function showStudentResults() {
+        const query = studentSearchInput.value.trim().toLowerCase();
+        const students = getStudents();
+
+        studentSearchResults.innerHTML = "";
+        studentSearchResults.classList.add("show");
+        studentSearchInput.setAttribute("aria-expanded", "true");
+
+        if (students.length === 0) {
+            studentSearchResults.innerHTML = `
+                <div class="student-search-message">
+                    <i class="fas fa-user-slash"></i>
+                    <span>No students found. Add students first.</span>
+                </div>
+            `;
+            return;
+        }
+
+        const filteredStudents = students
+            .map((student, index) => ({
+                student,
+                index,
+                id: getStudentId(student, index),
+                name: getStudentName(student),
+                code: getStudentCode(student, index),
+                email: getStudentEmail(student)
+            }))
+            .filter(item => {
+                const searchableText = [
+                    item.name,
+                    item.id,
+                    item.code,
+                    item.email
+                ].join(" ").toLowerCase();
+
+                return searchableText.includes(query);
+            });
+
+        if (filteredStudents.length === 0) {
+            studentSearchResults.innerHTML = `
+                <div class="student-search-message">
+                    <i class="fas fa-search"></i>
+                    <span>No matching student found.</span>
+                </div>
+            `;
+            return;
+        }
+
+        filteredStudents.forEach(item => {
+            const result = document.createElement("button");
+
+            result.type = "button";
+            result.className = "student-result";
+
+            const avatar = document.createElement("span");
+            avatar.className = "student-result-avatar";
+            avatar.textContent = item.name.charAt(0).toUpperCase();
+
+            const info = document.createElement("span");
+            info.className = "student-result-info";
+
+            const name = document.createElement("strong");
+            name.textContent = item.name;
+
+            const details = document.createElement("small");
+            details.textContent = `${item.code} ${item.email ? "• " + item.email : ""}`;
+
+            info.append(name, details);
+            result.append(avatar, info);
+
+            result.addEventListener("click", () => {
+                selectStudent(item.id);
+            });
+
+            studentSearchResults.appendChild(result);
+        });
+    }
+
+    function selectStudent(id) {
+        const students = getStudents();
+
+        const student = students.find((item, index) =>
+            getStudentId(item, index) === String(id)
+        );
+
+        if (!student) {
+            alert("Student not found. Please refresh the page and try again.");
+            return;
+        }
+
+        studentSelect.value = String(id);
+
+        selectedStudentName.textContent = getStudentName(student);
+
+        const index = students.indexOf(student);
+        const code = getStudentCode(student, index);
+        const email = getStudentEmail(student);
+
+        selectedStudentDetails.textContent =
+            email ? `${code} • ${email}` : code;
+
+        selectedStudent.classList.add("show");
+
+        studentSearchInput.value = "";
+        studentSearchInput.classList.remove("has-selection");
+
+        studentSearchResults.classList.remove("show");
+        studentSearchInput.setAttribute("aria-expanded", "false");
+    }
+
+    function clearSelectedStudent() {
+        studentSelect.value = "";
+
+        selectedStudent.classList.remove("show");
+
+        studentSearchInput.value = "";
+        studentSearchInput.placeholder =
+            "Type student name, ID or email...";
+
+        studentSearchInput.focus();
+    }
+
+    studentSearchInput.addEventListener("input", showStudentResults);
+
+    studentSearchInput.addEventListener("focus", () => {
+        showStudentResults();
+    });
+
+    document.getElementById("clearStudentBtn")
+        .addEventListener("click", clearSelectedStudent);
+
+    document.addEventListener("click", event => {
+        const wrapper = document.querySelector(".student-search-wrapper");
+
+        if (!wrapper.contains(event.target)) {
+            studentSearchResults.classList.remove("show");
+            studentSearchInput.setAttribute("aria-expanded", "false");
+        }
+    });
+
+
+    // =========================================
+    // COURSE DROPDOWN
+    // =========================================
+
+    function loadCourseOptions(selectedId = "") {
+        courseSelect.innerHTML = '<option value="">Select Course</option>';
+
+        const courses = getCourses();
+
+        courses.forEach((course, index) => {
+            const id = getCourseId(course, index);
+
+            const option = document.createElement("option");
+            option.value = id;
+            option.textContent = getCourseName(course);
+            option.selected = id === String(selectedId);
+
+            courseSelect.appendChild(option);
+        });
+
+        if (courses.length === 0) {
+            courseHint.textContent =
+                "No courses available. Please add a course first.";
+
+            courseSelect.disabled = true;
+        } else {
+            courseHint.textContent = "";
+            courseSelect.disabled = false;
+        }
+    }
+
+
+    // =========================================
+    // TABLE
+    // =========================================
+
+    function createCell(value) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        return cell;
+    }
+
+    function displayEnrollments() {
+        const searchTerm = enrollmentSearch.value.trim().toLowerCase();
+        const selectedStatus = enrollmentStatusFilter.value;
+
+        enrollmentTableBody.innerHTML = "";
+
+        const filtered = enrollments.filter(item => {
+            const studentName = findStudentName(item.studentId);
+            const courseName = findCourseName(item.courseId);
+            const status = getEnrollmentStatus(item.status);
+
+            const searchText = [
+                item.enrollmentCode,
+                studentName,
+                courseName,
+                item.enrollmentDate,
+                formatDate(item.enrollmentDate),
+                status
+            ].join(" ").toLowerCase();
+
+            return searchText.includes(searchTerm) &&
+                (selectedStatus === "All" || status === selectedStatus);
+        });
+
+        filtered.forEach(item => {
+            const row = document.createElement("tr");
+
+            row.appendChild(createCell(item.enrollmentCode || "-"));
+            row.appendChild(createCell(findStudentName(item.studentId)));
+            row.appendChild(createCell(findCourseName(item.courseId)));
+            row.appendChild(createCell(formatDate(item.enrollmentDate)));
+
+            const statusCell = document.createElement("td");
+            const badge = document.createElement("span");
+
+            const status = getEnrollmentStatus(item.status);
+
+            badge.className = `enrollment-status ${status.toLowerCase()}`;
+            badge.textContent = status;
+
+            statusCell.appendChild(badge);
+            row.appendChild(statusCell);
+
+            const actionsCell = document.createElement("td");
+            actionsCell.className = "enrollment-actions";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "edit-btn";
+            editButton.title = "Edit Enrollment";
+            editButton.setAttribute("aria-label", "Edit enrollment");
+            editButton.innerHTML = '<i class="fas fa-edit"></i>';
+            editButton.addEventListener("click", () => editEnrollment(item.id));
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-btn";
+            deleteButton.title = "Delete Enrollment";
+            deleteButton.setAttribute("aria-label", "Delete enrollment");
+            deleteButton.innerHTML = '<i class="fas fa-trash"></i>';
+            deleteButton.addEventListener("click", () => deleteEnrollment(item.id));
+
+            actionsCell.append(editButton, deleteButton);
+            row.appendChild(actionsCell);
+
+            enrollmentTableBody.appendChild(row);
+        });
+
+        emptyEnrollments.style.display =
+            filtered.length === 0 ? "block" : "none";
+
+        updateSummary();
+    }
+
+
+    // =========================================
+    // SUMMARY
+    // =========================================
+
+    function updateSummary() {
+        document.getElementById("totalEnrollments").textContent =
+            enrollments.length;
+
+        document.getElementById("pendingEnrollments").textContent =
+            enrollments.filter(item =>
+                getEnrollmentStatus(item.status) === "Pending"
+            ).length;
+
+        document.getElementById("approvedEnrollments").textContent =
+            enrollments.filter(item =>
+                getEnrollmentStatus(item.status) === "Approved"
+            ).length;
+    }
+
+
+    // =========================================
+    // MODAL
+    // =========================================
+
+    function openModal() {
+        enrollmentForm.reset();
+
+        editEnrollmentId.value = "";
+
+        clearSelectedStudent();
+        selectedStudent.classList.remove("show");
+
+        loadCourseOptions();
+
+        enrollmentDate.value = new Date().toISOString().slice(0, 10);
+        enrollmentStatus.value = "Pending";
+
+        document.getElementById("modalTitle").textContent = "Add Enrollment";
+
+        enrollmentModal.classList.add("show");
+    }
+
+    function closeModal() {
+        enrollmentModal.classList.remove("show");
+        enrollmentForm.reset();
+
+        editEnrollmentId.value = "";
+        studentSelect.value = "";
+
+        selectedStudent.classList.remove("show");
+        studentSearchResults.classList.remove("show");
+        studentSearchInput.setAttribute("aria-expanded", "false");
+    }
+
+    document.getElementById("addEnrollmentBtn")
+        .addEventListener("click", openModal);
+
+    document.getElementById("closeModalBtn")
+        .addEventListener("click", closeModal);
+
+    document.getElementById("cancelModalBtn")
+        .addEventListener("click", closeModal);
+
+
+    // =========================================
+    // ADD / UPDATE ENROLLMENT
+    // =========================================
+
+    enrollmentForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const studentId = studentSelect.value;
+        const courseId = courseSelect.value;
+        const date = enrollmentDate.value;
+        const status = enrollmentStatus.value;
+        const currentId = editEnrollmentId.value;
+
+        if (!studentId) {
+            alert("Please search and select a student.");
+            studentSearchInput.focus();
+            return;
+        }
+
+        if (!courseId) {
+            alert("Please select a course.");
+            courseSelect.focus();
+            return;
+        }
+
+        if (!date) {
+            alert("Please select the enrollment date.");
+            enrollmentDate.focus();
+            return;
+        }
+
+        if (!findStudent(studentId)) {
+            alert("The selected student could not be found.");
+            return;
+        }
+
+        const duplicate = enrollments.some(item =>
+            String(item.studentId) === String(studentId) &&
+            String(item.courseId) === String(courseId) &&
+            String(item.id) !== String(currentId)
+        );
+
+        if (duplicate) {
+            alert("This student is already enrolled in this course.");
+            return;
+        }
+
+        if (currentId) {
+            const index = enrollments.findIndex(item =>
+                String(item.id) === String(currentId)
+            );
+
+            if (index !== -1) {
+                enrollments[index] = {
+                    ...enrollments[index],
+                    studentId,
+                    courseId,
+                    enrollmentDate: date,
+                    status
+                };
+            }
+        } else {
+            enrollments.push({
+                id: Date.now().toString(),
+                enrollmentCode: generateEnrollmentId(),
+                studentId,
+                courseId,
+                enrollmentDate: date,
+                status
+            });
+        }
+
+        saveEnrollments();
+        displayEnrollments();
+        closeModal();
+    });
+
+
+    // =========================================
+    // EDIT ENROLLMENT
+    // =========================================
+
+    function editEnrollment(id) {
+        const item = enrollments.find(enrollment =>
+            String(enrollment.id) === String(id)
+        );
+
+        if (!item) return;
+
+        enrollmentForm.reset();
+
+        editEnrollmentId.value = item.id;
+
+        loadCourseOptions(item.courseId);
+        selectStudent(item.studentId);
+
+        enrollmentDate.value = item.enrollmentDate || "";
+        enrollmentStatus.value = getEnrollmentStatus(item.status);
+
+        document.getElementById("modalTitle").textContent =
+            "Edit Enrollment";
+
+        enrollmentModal.classList.add("show");
+    }
+
+
+    // =========================================
+    // DELETE ENROLLMENT
+    // =========================================
+
+    function deleteEnrollment(id) {
+        const confirmed = confirm(
+            "Are you sure you want to delete this enrollment?"
+        );
+
+        if (!confirmed) return;
+
+        enrollments = enrollments.filter(item =>
+            String(item.id) !== String(id)
+        );
+
+        saveEnrollments();
+        displayEnrollments();
+    }
+
+
+    // =========================================
+    // SEARCH AND FILTER
+    // =========================================
+
+    enrollmentSearch.addEventListener("input", displayEnrollments);
+
+    enrollmentStatusFilter.addEventListener("change", displayEnrollments);
+
+
+    // =========================================
+    // MODAL CLOSE EVENTS
+    // =========================================
+
+    enrollmentModal.addEventListener("click", event => {
+        if (event.target === enrollmentModal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeModal();
+            studentSearchResults.classList.remove("show");
+        }
+    });
+
+
+    // =========================================
+    // MOBILE SIDEBAR
+    // =========================================
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("show");
+    });
+
+
+    // =========================================
+    // INITIAL LOAD
+    // =========================================
+
+    displayEnrollments();
+
+</script>
+
+</body>
+</html>

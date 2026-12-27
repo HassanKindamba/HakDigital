@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Progress | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/student-dashboard.css">
+    <link rel="stylesheet" href="../assets/css/student-progress.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="student-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="student-sidebar" id="studentSidebar">
+
+        <div class="student-brand">
+            <h2>HakCode<span>Academy</span></h2>
+            <p>STUDENT PORTAL</p>
+        </div>
+
+        <nav class="student-nav">
+
+            <p class="nav-heading">LEARNING</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-courses.html" class="nav-link">
+                <i class="fas fa-book-open"></i>
+                <span>My Courses</span>
+            </a>
+
+            <a href="my-lessons.html" class="nav-link">
+                <i class="fas fa-play-circle"></i>
+                <span>My Lessons</span>
+            </a>
+
+            <a href="my-progress.html" class="nav-link active">
+                <i class="fas fa-chart-line"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="certificates.html" class="nav-link">
+                <i class="fas fa-certificate"></i>
+                <span>Certificates</span>
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="student-sidebar-bottom">
+
+            <a href="../index.html" class="nav-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="#" class="nav-link logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="student-main">
+
+        <!-- TOPBAR -->
+        <header class="student-topbar">
+
+            <div class="student-topbar-left">
+
+                <button class="student-menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>My Progress</h3>
+                    <p>Track your learning achievements</p>
+                </div>
+
+            </div>
+
+            <div class="student-topbar-right">
+
+                <div class="student-notification">
+                    <i class="far fa-bell"></i>
+                </div>
+
+                <div class="student-user">
+                    <div class="student-avatar">ST</div>
+
+                    <div class="student-user-info">
+                        <h4>Student</h4>
+                        <p>Student Account</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="progress-page">
+
+            <div class="progress-welcome">
+                <div>
+                    <h1>Learning Progress</h1>
+                    <p>
+                        Monitor your course completion and keep moving
+                        towards your learning goals.
+                    </p>
+                </div>
+
+                <a href="my-lessons.html" class="continue-btn">
+                    <i class="fas fa-play"></i>
+                    Continue Learning
+                </a>
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="progress-stats">
+
+                <div class="progress-stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Courses</p>
+                        <h2 id="totalCourses">0</h2>
+                        <span>Available in your learning area</span>
+                    </div>
+                </div>
+
+
+                <div class="progress-stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed Lessons</p>
+                        <h2 id="completedLessons">0</h2>
+                        <span>Lessons successfully completed</span>
+                    </div>
+                </div>
+
+
+                <div class="progress-stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+
+                    <div>
+                        <p>Remaining Lessons</p>
+                        <h2 id="remainingLessons">0</h2>
+                        <span>Lessons left to complete</span>
+                    </div>
+                </div>
+
+
+                <div class="progress-stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+
+                    <div>
+                        <p>Overall Progress</p>
+                        <h2 id="overallProgress">0%</h2>
+                        <span>Across all demo courses</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- OVERALL PROGRESS -->
+            <div class="progress-section-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overall Learning Progress</h2>
+                        <p>Your combined progress across all courses.</p>
+                    </div>
+
+                    <span class="progress-label" id="overallLabel">0% Complete</span>
+                </div>
+
+                <div class="overall-progress-track">
+                    <div class="overall-progress-fill" id="overallBar"></div>
+                </div>
+
+                <div class="overall-progress-footer">
+                    <span id="overallCompletedText">0 lessons completed</span>
+                    <span id="overallTotalText">0 total lessons</span>
+                </div>
+
+            </div>
+
+
+            <!-- COURSE PROGRESS -->
+            <div class="progress-section-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Course Progress</h2>
+                        <p>View your progress in each enrolled demo course.</p>
+                    </div>
+                </div>
+
+                <div class="course-progress-list" id="courseProgressList">
+                    <!-- Generated by JavaScript -->
+                </div>
+
+            </div>
+
+
+            <!-- LEARNING SUMMARY -->
+            <div class="progress-bottom-grid">
+
+                <div class="progress-section-card achievement-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Learning Summary</h2>
+                            <p>Your current learning statistics.</p>
+                        </div>
+
+                        <i class="fas fa-award achievement-icon"></i>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Completed Courses</span>
+                        <strong id="completedCourses">0</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Courses In Progress</span>
+                        <strong id="activeCourses">0</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Not Started</span>
+                        <strong id="notStartedCourses">0</strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Total Lessons</span>
+                        <strong id="summaryTotalLessons">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-section-card next-step-card">
+
+                    <div class="next-step-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+
+                    <h2>Keep Learning!</h2>
+
+                    <p>
+                        Every completed lesson takes you one step closer
+                        to achieving your learning goals.
+                    </p>
+
+                    <a href="my-lessons.html">
+                        Go to My Lessons
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <p class="demo-notice">
+                <i class="fas fa-info-circle"></i>
+                This page currently uses demo course data and progress
+                saved in this browser. It is not yet connected to the database.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+    // ==========================================
+    // STUDENT PROGRESS DATA
+    // Must match the lesson IDs in my-lessons.html
+    // ==========================================
+
+    const PROGRESS_KEY = "hakcodeStudentLessonProgress";
+
+    const courses = [
+        {
+            id: 1,
+            name: "Web Development",
+            category: "Web Design & Development",
+            icon: "fa-code",
+            color: "purple",
+            lessons: [
+                { id: "web-1", title: "Introduction to Web Development" },
+                { id: "web-2", title: "HTML Fundamentals" },
+                { id: "web-3", title: "HTML Forms and Tables" },
+                { id: "web-4", title: "Introduction to CSS" },
+                { id: "web-5", title: "CSS Flexbox" },
+                { id: "web-6", title: "Introduction to JavaScript" }
+            ]
+        },
+
+        {
+            id: 2,
+            name: "Java Programming",
+            category: "Programming",
+            icon: "fa-java",
+            color: "orange",
+            lessons: [
+                { id: "java-1", title: "Introduction to Java" },
+                { id: "java-2", title: "Java Development Setup" },
+                { id: "java-3", title: "Variables and Data Types" },
+                { id: "java-4", title: "Conditional Statements" },
+                { id: "java-5", title: "Loops in Java" }
+            ]
+        },
+
+        {
+            id: 3,
+            name: "Database Management",
+            category: "Database",
+            icon: "fa-database",
+            color: "blue",
+            lessons: [
+                { id: "db-1", title: "Introduction to Databases" },
+                { id: "db-2", title: "Relational Database Concepts" },
+                { id: "db-3", title: "Introduction to SQL" },
+                { id: "db-4", title: "Creating Database Tables" }
+            ]
+        }
+    ];
+
+
+    // ==========================================
+    // LOAD SAVED PROGRESS
+    // ==========================================
+
+    function loadProgress() {
+        try {
+            const saved = localStorage.getItem(PROGRESS_KEY);
+            return saved ? JSON.parse(saved) : {};
+        } catch (error) {
+            console.error("Unable to read saved progress:", error);
+            return {};
+        }
+    }
+
+
+    // ==========================================
+    // CALCULATE COURSE PROGRESS
+    // ==========================================
+
+    function getCourseProgress(course, progress) {
+
+        const total = course.lessons.length;
+
+        const completed = course.lessons.filter(lesson => {
+            return progress[lesson.id] === true;
+        }).length;
+
+        const percentage = total > 0
+            ? Math.round((completed / total) * 100)
+            : 0;
+
+        return {
+            total,
+            completed,
+            remaining: total - completed,
+            percentage
+        };
+    }
+
+
+    // ==========================================
+    // DISPLAY SUMMARY STATISTICS
+    // ==========================================
+
+    function renderStatistics(progress) {
+
+        let totalLessons = 0;
+        let completedLessons = 0;
+        let completedCourses = 0;
+        let activeCourses = 0;
+        let notStartedCourses = 0;
+
+        courses.forEach(course => {
+
+            const result = getCourseProgress(course, progress);
+
+            totalLessons += result.total;
+            completedLessons += result.completed;
+
+            if (result.percentage === 100) {
+                completedCourses++;
+            } else if (result.completed > 0) {
+                activeCourses++;
+            } else {
+                notStartedCourses++;
+            }
+        });
+
+        const remainingLessons = totalLessons - completedLessons;
+
+        const overallPercentage = totalLessons > 0
+            ? Math.round((completedLessons / totalLessons) * 100)
+            : 0;
+
+        document.getElementById("totalCourses").textContent = courses.length;
+
+        document.getElementById("completedLessons").textContent =
+            completedLessons;
+
+        document.getElementById("remainingLessons").textContent =
+            remainingLessons;
+
+        document.getElementById("overallProgress").textContent =
+            overallPercentage + "%";
+
+        document.getElementById("overallLabel").textContent =
+            overallPercentage + "% Complete";
+
+        document.getElementById("overallBar").style.width =
+            overallPercentage + "%";
+
+        document.getElementById("overallCompletedText").textContent =
+            completedLessons + " lessons completed";
+
+        document.getElementById("overallTotalText").textContent =
+            totalLessons + " total lessons";
+
+        document.getElementById("completedCourses").textContent =
+            completedCourses;
+
+        document.getElementById("activeCourses").textContent =
+            activeCourses;
+
+        document.getElementById("notStartedCourses").textContent =
+            notStartedCourses;
+
+        document.getElementById("summaryTotalLessons").textContent =
+            totalLessons;
+    }
+
+
+    // ==========================================
+    // DISPLAY INDIVIDUAL COURSE PROGRESS
+    // ==========================================
+
+    function renderCourseProgress(progress) {
+
+        const container = document.getElementById("courseProgressList");
+
+        container.innerHTML = "";
+
+        courses.forEach(course => {
+
+            const result = getCourseProgress(course, progress);
+
+            let status = "Not Started";
+            let statusClass = "not-started";
+
+            if (result.percentage === 100) {
+                status = "Completed";
+                statusClass = "completed";
+            } else if (result.completed > 0) {
+                status = "In Progress";
+                statusClass = "in-progress";
+            }
+
+            const courseElement = document.createElement("div");
+
+            courseElement.className = "course-progress-item";
+
+            courseElement.innerHTML = `
+                <div class="course-progress-top">
+
+                    <div class="course-progress-info">
+
+                        <div class="course-icon ${course.color}">
+                            <i class="fas ${course.icon}"></i>
+                        </div>
+
+                        <div>
+                            <h3>${course.name}</h3>
+                            <p>${course.category}</p>
+                        </div>
+
+                    </div>
+
+                    <span class="course-status ${statusClass}">
+                        ${status}
+                    </span>
+
+                </div>
+
+                <div class="course-progress-details">
+                    <span>${result.completed} of ${result.total} lessons completed</span>
+                    <strong>${result.percentage}%</strong>
+                </div>
+
+                <div class="course-progress-track">
+                    <div class="course-progress-fill ${course.color}"
+                         style="width: ${result.percentage}%">
+                    </div>
+                </div>
+
+                <div class="course-progress-bottom">
+                    <span>${result.remaining} lessons remaining</span>
+
+                    <a href="my-lessons.html?course=${course.id}">
+                        ${result.percentage === 100 ? "Review Course" : "Continue Learning"}
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            `;
+
+            container.appendChild(courseElement);
+        });
+    }
+
+
+    // ==========================================
+    // REFRESH ALL PROGRESS INFORMATION
+    // ==========================================
+
+    function renderProgress() {
+
+        const progress = loadProgress();
+
+        renderStatistics(progress);
+        renderCourseProgress(progress);
+    }
+
+
+    // ==========================================
+    // MOBILE SIDEBAR
+    // ==========================================
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("studentSidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+    });
+
+
+    // ==========================================
+    // LOGOUT PLACEHOLDER
+    // ==========================================
+
+    document.getElementById("logoutBtn").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const confirmLogout = confirm("Are you sure you want to logout?");
+
+        if (confirmLogout) {
+            alert("Logout will be connected to the authentication system later.");
+        }
+    });
+
+
+    // ==========================================
+    // INITIALIZE PAGE
+    // ==========================================
+
+    renderProgress();
+
+    // Refresh if another page updates progress in the same browser.
+    window.addEventListener("storage", function (event) {
+        if (event.key === PROGRESS_KEY) {
+            renderProgress();
+        }
+    });
+
+    // Refresh when returning to this page.
+    window.addEventListener("focus", renderProgress);
+
+</script>
+
+</body>
+</html>

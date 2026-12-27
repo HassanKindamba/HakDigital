@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>HakCode <span>Academy</span></h2>
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="#overview" class="menu-link active">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="menu-link">
+                <i class="fas fa-book"></i>
+                <span>Courses</span>
+            </a>
+
+            <a href="student.html" class="menu-link">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="lessons.html" class="menu-link">
+                <i class="fas fa-file-video"></i>
+                <span>Lessons</span>
+            </a>
+
+            <a href="enrollments.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Enrollments</span>
+            </a>
+
+            <a href="users.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Users</span>
+            </a>
+
+            <p class="menu-heading">SYSTEM</p>
+
+            <a href="settings.html" class="menu-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="../login.html" class="menu-link logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>HakDigital</p>
+            <small>Building the Digital Future.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome to HakCode Academy Admin Panel</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn" aria-label="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+
+                    <div class="admin-info">
+                        <h4>Administrator</h4>
+                        <span>Super Admin</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD OVERVIEW -->
+        <section class="dashboard-content" id="overview">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Here's what's happening in your academy today.</p>
+                </div>
+
+                <span class="date-label">
+                    <i class="far fa-calendar"></i>
+                    Admin Overview
+                </span>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Students</p>
+                        <h2>1,250</h2>
+                        <span class="stat-note">Academy students</span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Courses</p>
+                        <h2>24</h2>
+                        <span class="stat-note">Available courses</span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+
+                    <div>
+                        <p>Enrollments</p>
+                        <h2>856</h2>
+                        <span class="stat-note">Course registrations</span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Lessons</p>
+                        <h2>148</h2>
+                        <span class="stat-note">Learning materials</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Manage your academy activities.</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="#courses" class="action-card">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Add Course</h3>
+                        <p>Create a new learning course.</p>
+                    </a>
+
+                    <a href="#lessons" class="action-card">
+                        <i class="fas fa-video"></i>
+                        <h3>Add Lesson</h3>
+                        <p>Add learning materials.</p>
+                    </a>
+
+                    <a href="#students" class="action-card">
+                        <i class="fas fa-user-friends"></i>
+                        <h3>View Students</h3>
+                        <p>Manage academy students.</p>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT COURSES -->
+            <section class="content-section" id="courses">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Courses</h2>
+                        <p>Your academy learning programs.</p>
+                    </div>
+
+                    <a href="#courses" class="view-all">View All</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Course Name</th>
+                                <th>Category</th>
+                                <th>Students</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Java Programming</td>
+                                <td>Programming</td>
+                                <td>320</td>
+                                <td><span class="status active-status">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Web Development</td>
+                                <td>Web Design</td>
+                                <td>285</td>
+                                <td><span class="status active-status">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Database Management</td>
+                                <td>Database</td>
+                                <td>251</td>
+                                <td><span class="status active-status">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT STUDENTS -->
+            <section class="content-section" id="students">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Students</h2>
+                        <p>Recently registered academy students.</p>
+                    </div>
+
+                    <a href="#students" class="view-all">View All</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email Address</th>
+                                <th>Registration</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>John Developer</td>
+                                <td>john@example.com</td>
+                                <td>Recently</td>
+                                <td><span class="status active-status">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Mary Student</td>
+                                <td>mary@example.com</td>
+                                <td>Recently</td>
+                                <td><span class="status active-status">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>David Programmer</td>
+                                <td>david@example.com</td>
+                                <td>Recently</td>
+                                <td><span class="status active-status">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 HakCode Academy by HakDigital. All rights reserved.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+    });
+
+    document.querySelectorAll(".menu-link").forEach(function(link) {
+        link.addEventListener("click", function() {
+            document.querySelectorAll(".menu-link").forEach(function(item) {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+            sidebar.classList.remove("show");
+        });
+    });
+</script>
+
+</body>
+</html>

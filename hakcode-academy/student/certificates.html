@@ -1,0 +1,1043 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/student-dashboard.css">
+    <link rel="stylesheet" href="../assets/css/student-certificates.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="student-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="student-sidebar" id="studentSidebar">
+
+        <div class="student-brand">
+            <h2>HakCode<span>Academy</span></h2>
+            <p>STUDENT PORTAL</p>
+        </div>
+
+        <nav class="student-nav">
+
+            <p class="nav-heading">LEARNING</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-courses.html" class="nav-link">
+                <i class="fas fa-book-open"></i>
+                <span>My Courses</span>
+            </a>
+
+            <a href="my-lessons.html" class="nav-link">
+                <i class="fas fa-play-circle"></i>
+                <span>My Lessons</span>
+            </a>
+
+            <a href="my-progress.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="certificates.html" class="nav-link active">
+                <i class="fas fa-certificate"></i>
+                <span>Certificates</span>
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="student-sidebar-bottom">
+
+            <a href="../index.html" class="nav-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="#" class="nav-link logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="student-main">
+
+        <!-- TOPBAR -->
+        <header class="student-topbar">
+
+            <div class="student-topbar-left">
+
+                <button class="student-menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>My Certificates</h3>
+                    <p>Your learning achievements</p>
+                </div>
+
+            </div>
+
+            <div class="student-topbar-right">
+
+                <div class="student-notification">
+                    <i class="far fa-bell"></i>
+                </div>
+
+                <div class="student-user">
+                    <div class="student-avatar">ST</div>
+
+                    <div class="student-user-info">
+                        <h4>Student</h4>
+                        <p>Student Account</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="certificates-page">
+
+            <!-- WELCOME -->
+            <div class="certificate-welcome">
+
+                <div>
+                    <h1>My Certificates</h1>
+
+                    <p>
+                        Celebrate your achievements and preview certificates
+                        for your learning courses.
+                    </p>
+                </div>
+
+                <div class="certificate-welcome-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+
+            </div>
+
+
+            <!-- DEMO PREVIEW QUICK ACTION -->
+            <div class="certificate-demo-preview-card">
+
+                <div class="demo-preview-icon">
+                    <i class="fas fa-file-certificate"></i>
+                </div>
+
+                <div class="demo-preview-info">
+                    <h3>Try Certificate Preview</h3>
+                    <p>
+                        You can preview and print a sample certificate
+                        without completing all course lessons.
+                    </p>
+                </div>
+
+                <button type="button" id="previewDemoCertificateBtn">
+                    <i class="fas fa-eye"></i>
+                    Preview Demo Certificate
+                </button>
+
+            </div>
+
+
+            <!-- CERTIFICATE SUMMARY -->
+            <div class="certificate-stats">
+
+                <div class="certificate-stat-card">
+
+                    <div class="certificate-stat-icon purple">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+
+                    <div>
+                        <p>Certificates Earned</p>
+                        <h2 id="earnedCount">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="certificate-stat-card">
+
+                    <div class="certificate-stat-icon green">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed Courses</p>
+                        <h2 id="completedCount">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="certificate-stat-card">
+
+                    <div class="certificate-stat-icon orange">
+                        <i class="fas fa-lock"></i>
+                    </div>
+
+                    <div>
+                        <p>Certificates Pending</p>
+                        <h2 id="pendingCount">0</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT NAME -->
+            <div class="certificate-profile-card">
+
+                <div class="certificate-profile-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+
+                <div class="certificate-profile-info">
+                    <h3>Certificate Recipient</h3>
+                    <p>
+                        Enter the name you want displayed on your certificate.
+                    </p>
+                </div>
+
+                <div class="certificate-name-input">
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your full name"
+                        maxlength="70"
+                    >
+
+                    <button type="button" id="saveNameBtn">
+                        <i class="fas fa-save"></i>
+                        Save Name
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EARNED CERTIFICATES -->
+            <div class="certificate-section">
+
+                <div class="certificate-section-heading">
+
+                    <div>
+                        <h2>Earned Certificates</h2>
+                        <p>Certificates for courses you have completed.</p>
+                    </div>
+
+                    <span id="earnedLabel">0 Certificates</span>
+
+                </div>
+
+                <div class="certificate-grid" id="earnedCertificates">
+                    <!-- Generated by JavaScript -->
+                </div>
+
+                <div class="empty-certificate" id="emptyCertificates">
+
+                    <div class="empty-certificate-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+
+                    <h3>No Certificates Yet</h3>
+
+                    <p>
+                        You have not completed a course yet.
+                        You can still preview a demo certificate above.
+                    </p>
+
+                    <a href="my-lessons.html">
+                        Start Learning
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENDING COURSES -->
+            <div class="certificate-section">
+
+                <div class="certificate-section-heading">
+                    <div>
+                        <h2>Certificates in Progress</h2>
+                        <p>
+                            Preview a sample certificate or continue learning.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pending-certificate-list" id="pendingCertificates">
+                    <!-- Generated by JavaScript -->
+                </div>
+
+            </div>
+
+
+            <!-- CERTIFICATE PREVIEW MODAL -->
+            <div class="certificate-modal" id="certificateModal">
+
+                <div class="certificate-modal-content">
+
+                    <div class="certificate-modal-header">
+
+                        <div>
+                            <h3>Certificate Preview</h3>
+                            <p>DEMO VERSION — NOT OFFICIAL</p>
+                        </div>
+
+                        <button type="button"
+                                id="closeCertificateModal"
+                                aria-label="Close certificate preview">
+                            <i class="fas fa-times"></i>
+                        </button>
+
+                    </div>
+
+
+                    <div class="certificate-preview-area">
+
+                        <div class="certificate-paper" id="certificatePaper">
+
+                            <div class="certificate-border">
+
+                                <div class="certificate-inner">
+
+                                    <!-- BRAND LOGO -->
+                                    <div class="certificate-brand">
+
+                                        <div class="certificate-logo">
+
+                                            <svg viewBox="0 0 100 100"
+                                                 xmlns="http://www.w3.org/2000/svg"
+                                                 aria-label="HakCode Academy logo">
+
+                                                <rect x="4" y="4"
+                                                      width="92" height="92"
+                                                      rx="22"
+                                                      fill="#172554"/>
+
+                                                <path d="M38 32 L20 50 L38 68"
+                                                      fill="none"
+                                                      stroke="#ffffff"
+                                                      stroke-width="7"
+                                                      stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+
+                                                <path d="M62 32 L80 50 L62 68"
+                                                      fill="none"
+                                                      stroke="#ffffff"
+                                                      stroke-width="7"
+                                                      stroke-linecap="round"
+                                                      stroke-linejoin="round"/>
+
+                                                <path d="M57 24 L43 76"
+                                                      fill="none"
+                                                      stroke="#38bdf8"
+                                                      stroke-width="7"
+                                                      stroke-linecap="round"/>
+
+                                            </svg>
+
+                                        </div>
+
+                                        <div class="certificate-brand-name">
+                                            <h2>HakCode <span>Academy</span></h2>
+                                            <p>LEARN. BUILD. INNOVATE.</p>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="certificate-divider"></div>
+
+                                    <p class="certificate-small-heading">
+                                        CERTIFICATE OF COMPLETION
+                                    </p>
+
+                                    <h1 class="certificate-main-title">
+                                        Certificate
+                                    </h1>
+
+                                    <p class="certificate-presentation">
+                                        This sample certificate is presented to
+                                    </p>
+
+                                    <h2 class="certificate-recipient"
+                                        id="previewStudentName">
+                                        Student Name
+                                    </h2>
+
+                                    <div class="recipient-underline"></div>
+
+                                    <p class="certificate-description">
+                                        For participating in the course
+                                    </p>
+
+                                    <h2 class="certificate-course-name"
+                                        id="previewCourseName">
+                                        Course Name
+                                    </h2>
+
+                                    <p class="certificate-description">
+                                        This is a demonstration certificate
+                                        preview for the HakCode Academy student portal.
+                                    </p>
+
+
+                                    <div class="certificate-footer">
+
+                                        <div class="certificate-signature">
+
+                                            <div class="signature-line">
+                                                HakCode Academy
+                                            </div>
+
+                                            <p>Academy Director</p>
+
+                                        </div>
+
+
+                                        <div class="certificate-seal">
+
+                                            <div class="seal-inner">
+                                                <i class="fas fa-award"></i>
+                                                <strong>HCA</strong>
+                                                <span>DEMO</span>
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="certificate-date-block">
+
+                                            <strong id="previewDate">
+                                                16 December 2026
+                                            </strong>
+
+                                            <div class="signature-line"></div>
+
+                                            <p>Preview Date</p>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="certificate-id">
+                                        Demo Certificate ID:
+                                        <strong id="previewCertificateId">
+                                            DEMO-HCA-000000
+                                        </strong>
+                                    </div>
+
+                                    <div class="certificate-bottom-brand">
+                                        HAKCODE ACADEMY
+                                    </div>
+
+
+                                    <!-- DEMO WATERMARK -->
+                                    <div class="certificate-demo-watermark">
+                                        DEMO — NOT OFFICIAL
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="certificate-modal-actions">
+
+                        <button type="button"
+                                class="print-certificate-btn"
+                                id="printCertificateBtn">
+                            <i class="fas fa-print"></i>
+                            Print / Save as PDF
+                        </button>
+
+                        <button type="button"
+                                class="close-preview-btn"
+                                id="closePreviewBtn">
+                            Close
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DEMO NOTICE -->
+            <div class="certificate-demo-notice">
+
+                <i class="fas fa-info-circle"></i>
+
+                <span>
+                    This is a demonstration certificate. It is not an official
+                    qualification or proof of course completion. Official
+                    certificate generation and verification will be connected
+                    to the HakCode Academy backend later.
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // ==========================================
+    // CONFIGURATION
+    // ==========================================
+
+    const PROGRESS_KEY = "hakcodeStudentLessonProgress";
+    const STUDENT_NAME_KEY = "hakcodeCertificateStudentName";
+
+    const courses = [
+        {
+            id: 1,
+            name: "Web Development",
+            category: "Web Design & Development",
+            icon: "fa-code",
+            color: "purple",
+            lessons: [
+                "web-1", "web-2", "web-3",
+                "web-4", "web-5", "web-6"
+            ]
+        },
+
+        {
+            id: 2,
+            name: "Java Programming",
+            category: "Programming",
+            icon: "fa-code",
+            color: "orange",
+            lessons: [
+                "java-1", "java-2", "java-3",
+                "java-4", "java-5"
+            ]
+        },
+
+        {
+            id: 3,
+            name: "Database Management",
+            category: "Database",
+            icon: "fa-database",
+            color: "blue",
+            lessons: [
+                "db-1", "db-2", "db-3", "db-4"
+            ]
+        }
+    ];
+
+
+    // ==========================================
+    // LOAD PROGRESS
+    // ==========================================
+
+    function loadProgress() {
+
+        try {
+
+            const saved = localStorage.getItem(PROGRESS_KEY);
+
+            return saved ? JSON.parse(saved) : {};
+
+        } catch (error) {
+
+            console.error("Unable to load progress:", error);
+
+            return {};
+
+        }
+
+    }
+
+
+    // ==========================================
+    // LOAD STUDENT NAME
+    // ==========================================
+
+    function loadStudentName() {
+
+        const savedName =
+            localStorage.getItem(STUDENT_NAME_KEY) || "";
+
+        document.getElementById("studentName").value = savedName;
+
+    }
+
+
+    // ==========================================
+    // SAVE STUDENT NAME
+    // ==========================================
+
+    document.getElementById("saveNameBtn")
+        .addEventListener("click", function () {
+
+            const nameInput =
+                document.getElementById("studentName");
+
+            const name = nameInput.value.trim();
+
+            if (!name) {
+
+                alert("Please enter your full name.");
+
+                nameInput.focus();
+
+                return;
+
+            }
+
+            localStorage.setItem(STUDENT_NAME_KEY, name);
+
+            alert("Your certificate name has been saved.");
+
+            renderCertificates();
+
+        });
+
+
+    // ==========================================
+    // COURSE STATUS
+    // ==========================================
+
+    function getCourseStatus(course, progress) {
+
+        const total = course.lessons.length;
+
+        const completed = course.lessons.filter(id => {
+            return progress[id] === true;
+        }).length;
+
+        const percentage = total > 0
+            ? Math.round((completed / total) * 100)
+            : 0;
+
+        return {
+            total,
+            completed,
+            percentage,
+            isCompleted: total > 0 && completed === total
+        };
+
+    }
+
+
+    // ==========================================
+    // DEMO CERTIFICATE ID
+    // ==========================================
+
+    function createCertificateId(courseId) {
+
+        const year = new Date().getFullYear();
+
+        return "DEMO-HCA-" +
+            String(courseId).padStart(3, "0") +
+            "-" + year;
+
+    }
+
+
+    // ==========================================
+    // FORMAT DATE
+    // ==========================================
+
+    function formatDate(date) {
+
+        return new Intl.DateTimeFormat("en-GB", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        }).format(date);
+
+    }
+
+
+    // ==========================================
+    // RENDER CERTIFICATES
+    // ==========================================
+
+    function renderCertificates() {
+
+        const progress = loadProgress();
+
+        const earnedContainer =
+            document.getElementById("earnedCertificates");
+
+        const pendingContainer =
+            document.getElementById("pendingCertificates");
+
+        const emptyState =
+            document.getElementById("emptyCertificates");
+
+        earnedContainer.innerHTML = "";
+        pendingContainer.innerHTML = "";
+
+        const earnedCourses = [];
+        const pendingCourses = [];
+
+        courses.forEach(course => {
+
+            const status = getCourseStatus(course, progress);
+
+            if (status.isCompleted) {
+
+                earnedCourses.push({ course, status });
+
+            } else {
+
+                pendingCourses.push({ course, status });
+
+            }
+
+        });
+
+
+        // SUMMARY
+
+        document.getElementById("earnedCount").textContent =
+            earnedCourses.length;
+
+        document.getElementById("completedCount").textContent =
+            earnedCourses.length;
+
+        document.getElementById("pendingCount").textContent =
+            pendingCourses.length;
+
+        document.getElementById("earnedLabel").textContent =
+            earnedCourses.length + " Certificates";
+
+
+        // EMPTY STATE
+
+        emptyState.style.display =
+            earnedCourses.length === 0 ? "flex" : "none";
+
+
+        // EARNED COURSES
+
+        earnedCourses.forEach(item => {
+
+            const course = item.course;
+
+            const card = document.createElement("div");
+
+            card.className = "earned-certificate-card";
+
+            card.innerHTML = `
+                <div class="earned-card-top">
+
+                    <div class="earned-card-icon ${course.color}">
+                        <i class="fas ${course.icon}"></i>
+                    </div>
+
+                    <span class="earned-status">
+                        <i class="fas fa-check-circle"></i>
+                        Completed
+                    </span>
+
+                </div>
+
+                <h3>${course.name}</h3>
+
+                <p>${course.category}</p>
+
+                <div class="earned-card-details">
+
+                    <span>
+                        <i class="fas fa-book"></i>
+                        ${item.status.total} Lessons
+                    </span>
+
+                    <span>
+                        <i class="fas fa-award"></i>
+                        Demo Preview Available
+                    </span>
+
+                </div>
+
+                <button type="button" class="view-certificate-btn">
+                    <i class="fas fa-eye"></i>
+                    View Certificate Preview
+                </button>
+            `;
+
+            card.querySelector("button").addEventListener("click", function () {
+                openCertificate(course);
+            });
+
+            earnedContainer.appendChild(card);
+
+        });
+
+
+        // PENDING COURSES
+
+        pendingCourses.forEach(item => {
+
+            const course = item.course;
+            const status = item.status;
+
+            const card = document.createElement("div");
+
+            card.className = "pending-certificate-item";
+
+            card.innerHTML = `
+                <div class="pending-course-icon ${course.color}">
+                    <i class="fas ${course.icon}"></i>
+                </div>
+
+                <div class="pending-course-info">
+
+                    <h3>${course.name}</h3>
+
+                    <p>
+                        ${status.completed} of ${status.total}
+                        lessons completed
+                    </p>
+
+                    <div class="pending-progress-track">
+
+                        <div class="pending-progress-fill ${course.color}"
+                             style="width: ${status.percentage}%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="pending-course-percentage">
+                    <strong>${status.percentage}%</strong>
+                    <span>Complete</span>
+                </div>
+
+                <button type="button"
+                        class="pending-preview-btn">
+                    <i class="fas fa-eye"></i>
+                    Preview Demo
+                </button>
+
+                <a href="my-lessons.html?course=${course.id}"
+                   class="pending-continue-btn">
+                    Continue Learning
+                </a>
+            `;
+
+            card.querySelector(".pending-preview-btn")
+                .addEventListener("click", function () {
+
+                    openCertificate(course);
+
+                });
+
+            pendingContainer.appendChild(card);
+
+        });
+
+    }
+
+
+    // ==========================================
+    // OPEN DEMO CERTIFICATE
+    // ==========================================
+
+    function openCertificate(course) {
+
+        const savedName =
+            localStorage.getItem(STUDENT_NAME_KEY) || "";
+
+        if (!savedName.trim()) {
+
+            alert("Please enter and save your full name first.");
+
+            document.getElementById("studentName").focus();
+
+            return;
+
+        }
+
+        document.getElementById("previewStudentName").textContent =
+            savedName;
+
+        document.getElementById("previewCourseName").textContent =
+            course.name;
+
+        document.getElementById("previewDate").textContent =
+            formatDate(new Date());
+
+        document.getElementById("previewCertificateId").textContent =
+            createCertificateId(course.id);
+
+        document.getElementById("certificateModal")
+            .classList.add("show");
+
+    }
+
+
+    // ==========================================
+    // QUICK DEMO PREVIEW
+    // ==========================================
+
+    document.getElementById("previewDemoCertificateBtn")
+        .addEventListener("click", function () {
+
+            // Opens a sample certificate for Web Development.
+            openCertificate(courses[0]);
+
+        });
+
+
+    // ==========================================
+    // CLOSE MODAL
+    // ==========================================
+
+    function closeCertificateModal() {
+
+        document.getElementById("certificateModal")
+            .classList.remove("show");
+
+    }
+
+    document.getElementById("closeCertificateModal")
+        .addEventListener("click", closeCertificateModal);
+
+    document.getElementById("closePreviewBtn")
+        .addEventListener("click", closeCertificateModal);
+
+    document.getElementById("certificateModal")
+        .addEventListener("click", function (event) {
+
+            if (event.target === this) {
+                closeCertificateModal();
+            }
+
+        });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeCertificateModal();
+        }
+
+    });
+
+
+    // ==========================================
+    // PRINT CERTIFICATE
+    // ==========================================
+
+    document.getElementById("printCertificateBtn")
+        .addEventListener("click", function () {
+
+            window.print();
+
+        });
+
+
+    // ==========================================
+    // MOBILE SIDEBAR
+    // ==========================================
+
+    document.getElementById("menuToggle")
+        .addEventListener("click", function () {
+
+            document.getElementById("studentSidebar")
+                .classList.toggle("show");
+
+        });
+
+
+    // ==========================================
+    // LOGOUT PLACEHOLDER
+    // ==========================================
+
+    document.getElementById("logoutBtn")
+        .addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            const confirmLogout =
+                confirm("Are you sure you want to logout?");
+
+            if (confirmLogout) {
+
+                alert("Logout will be connected to authentication later.");
+
+            }
+
+        });
+
+
+    // ==========================================
+    // INITIALIZE
+    // ==========================================
+
+    loadStudentName();
+
+    renderCertificates();
+
+    window.addEventListener("focus", renderCertificates);
+
+    window.addEventListener("storage", function (event) {
+
+        if (
+            event.key === PROGRESS_KEY ||
+            event.key === STUDENT_NAME_KEY
+        ) {
+
+            loadStudentName();
+
+            renderCertificates();
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

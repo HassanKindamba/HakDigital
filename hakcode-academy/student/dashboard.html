@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/student-dashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="student-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="student-sidebar" id="studentSidebar">
+
+        <div class="brand">
+            <h2>HakCode<span>Academy</span></h2>
+            <p>STUDENT PORTAL</p>
+        </div>
+
+        <div class="student-sidebar-profile">
+            <div class="profile-avatar">ST</div>
+            <div>
+                <h4 id="sidebarStudentName">Student Name</h4>
+                <span>Student Account</span>
+            </div>
+        </div>
+
+        <nav class="student-nav">
+
+            <p class="nav-heading">LEARNING</p>
+
+            <a href="dashboard.html" class="nav-link active">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-courses.html" class="nav-link">
+                <i class="fas fa-book-open"></i>
+                <span>My Courses</span>
+            </a>
+
+            <a href="my-lessons.html" class="nav-link">
+                <i class="fas fa-play-circle"></i>
+                <span>My Lessons</span>
+            </a>
+
+            <a href="my-progress.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="certificates.html" class="nav-link">
+                <i class="fas fa-certificate"></i>
+                <span>Certificates</span>
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" class="nav-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="#" class="nav-link logout-link" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="student-main">
+
+        <!-- TOPBAR -->
+        <header class="student-topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Student Dashboard</h2>
+                    <p>Welcome to your learning space</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn"
+                        type="button"
+                        aria-label="Notifications">
+                    <i class="far fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="topbar-profile">
+                    <div class="topbar-avatar" id="topbarAvatar">ST</div>
+
+                    <div>
+                        <h4 id="topbarStudentName">Student Name</h4>
+                        <span>Student</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-content">
+
+            <!-- WELCOME -->
+            <div class="welcome-section">
+
+                <div class="welcome-text">
+                    <span class="welcome-label">YOUR LEARNING JOURNEY</span>
+
+                    <h1>
+                        Hello, <span id="welcomeStudentName">Student</span>!
+                    </h1>
+
+                    <p>
+                        Keep learning, stay consistent and move closer
+                        to achieving your goals.
+                    </p>
+
+                    <a href="my-courses.html" class="welcome-btn">
+                        Explore My Courses
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="welcome-illustration">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="illustration-circle circle-one"></div>
+                    <div class="illustration-circle circle-two"></div>
+                    <span>LEARN. BUILD. GROW.</span>
+                </div>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Learning Overview</h2>
+                    <p>Here is a summary of your learning activities.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon courses-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                    <div>
+                        <p>Enrolled Courses</p>
+                        <h3 id="enrolledCourses">3</h3>
+                        <span>Courses you have joined</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon lessons-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed Lessons</p>
+                        <h3 id="completedLessons">12</h3>
+                        <span>Lessons successfully completed</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon progress-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+
+                    <div>
+                        <p>Average Progress</p>
+                        <h3 id="averageProgress">65%</h3>
+                        <span>Across your enrolled courses</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon certificates-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+
+                    <div>
+                        <p>Certificates</p>
+                        <h3 id="certificatesCount">1</h3>
+                        <span>Certificates earned</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- MAIN DASHBOARD GRID -->
+            <div class="dashboard-grid">
+
+                <!-- CONTINUE LEARNING -->
+                <div class="content-card continue-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Continue Learning</h2>
+                            <p>Pick up where you left off.</p>
+                        </div>
+
+                        <a href="my-courses.html" class="view-link">
+                            View All
+                        </a>
+                    </div>
+
+                    <div class="continue-course">
+
+                        <div class="course-cover web-cover">
+                            <i class="fas fa-code"></i>
+                            <span>WEB DEVELOPMENT</span>
+                        </div>
+
+                        <div class="continue-course-info">
+                            <span class="course-category">WEB DEVELOPMENT</span>
+
+                            <h3>HTML & CSS Fundamentals</h3>
+
+                            <p>Learn the foundations of modern web development.</p>
+
+                            <div class="progress-details">
+                                <span>Course Progress</span>
+                                <strong>70%</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 70%;"></div>
+                            </div>
+
+                            <a href="my-lessons.html" class="continue-btn">
+                                Continue Lesson
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="content-card activity-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p>Your latest learning activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-list">
+
+                        <div class="activity-item">
+                            <div class="activity-icon activity-green">
+                                <i class="fas fa-check"></i>
+                            </div>
+
+                            <div class="activity-info">
+                                <h4>Lesson Completed</h4>
+                                <p>HTML Introduction</p>
+                                <span>Today</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon activity-blue">
+                                <i class="fas fa-book"></i>
+                            </div>
+
+                            <div class="activity-info">
+                                <h4>Course Enrolled</h4>
+                                <p>JavaScript Fundamentals</p>
+                                <span>Yesterday</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon activity-purple">
+                                <i class="fas fa-award"></i>
+                            </div>
+
+                            <div class="activity-info">
+                                <h4>Certificate Earned</h4>
+                                <p>Introduction to Programming</p>
+                                <span>Last week</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MY COURSES -->
+            <div class="content-card my-courses-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>My Courses</h2>
+                        <p>Continue working on your enrolled courses.</p>
+                    </div>
+
+                    <a href="my-courses.html" class="view-link">
+                        View All Courses
+                    </a>
+                </div>
+
+                <div class="courses-grid">
+
+                    <div class="learning-course">
+
+                        <div class="learning-course-cover web-course-cover">
+                            <i class="fas fa-code"></i>
+                            <span>WEB DEVELOPMENT</span>
+                        </div>
+
+                        <div class="learning-course-body">
+                            <span class="course-level">BEGINNER</span>
+
+                            <h3>HTML & CSS Fundamentals</h3>
+
+                            <p>Build your first responsive websites.</p>
+
+                            <div class="course-progress-info">
+                                <span>Progress</span>
+                                <strong>70%</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 70%;"></div>
+                            </div>
+
+                            <a href="my-lessons.html" class="course-action">
+                                Continue Learning
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="learning-course">
+
+                        <div class="learning-course-cover js-course-cover">
+                            <i class="fab fa-js"></i>
+                            <span>PROGRAMMING</span>
+                        </div>
+
+                        <div class="learning-course-body">
+                            <span class="course-level">INTERMEDIATE</span>
+
+                            <h3>JavaScript Fundamentals</h3>
+
+                            <p>Understand programming with JavaScript.</p>
+
+                            <div class="course-progress-info">
+                                <span>Progress</span>
+                                <strong>45%</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+
+                            <a href="my-lessons.html" class="course-action">
+                                Continue Learning
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="learning-course">
+
+                        <div class="learning-course-cover database-course-cover">
+                            <i class="fas fa-database"></i>
+                            <span>DATABASE</span>
+                        </div>
+
+                        <div class="learning-course-body">
+                            <span class="course-level">BEGINNER</span>
+
+                            <h3>MySQL Database Basics</h3>
+
+                            <p>Learn how to store and manage data.</p>
+
+                            <div class="course-progress-info">
+                                <span>Progress</span>
+                                <strong>80%</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+
+                            <a href="my-lessons.html" class="course-action">
+                                Continue Learning
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BOTTOM SECTION -->
+            <div class="bottom-grid">
+
+                <div class="content-card goal-card">
+                    <div class="goal-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+
+                    <div>
+                        <h3>Keep Your Learning Streak!</h3>
+                        <p>
+                            Consistency is the key to success.
+                            Set aside some time today to learn something new.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-card help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+
+                    <div>
+                        <h3>Need Help?</h3>
+                        <p>Contact our support team if you need assistance.</p>
+                        <a href="mailto:support@hakcodeacademy.com">
+                            Contact Support
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="student-footer">
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    HakCode Academy. All Rights Reserved.
+                </p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Student profile demo data
+    // Later this information will come from Spring Boot API.
+
+    const student = {
+        name: "John Student",
+        initials: "JS"
+    };
+
+    document.getElementById("sidebarStudentName").textContent = student.name;
+    document.getElementById("topbarStudentName").textContent = student.name;
+    document.getElementById("welcomeStudentName").textContent =
+        student.name.split(" ")[0];
+
+    document.getElementById("topbarAvatar").textContent = student.initials;
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    // Sidebar toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("studentSidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener("click", function (event) {
+        if (
+            window.innerWidth <= 768 &&
+            sidebar.classList.contains("show") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove("show");
+        }
+    });
+
+    // Logout demo
+    document.getElementById("logoutBtn").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const confirmed = confirm("Are you sure you want to logout?");
+
+        if (confirmed) {
+            window.location.href = "../index.html";
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

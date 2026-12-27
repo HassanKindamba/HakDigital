@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/student-dashboard.css">
+    <link rel="stylesheet" href="../assets/css/student-courses.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="student-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="student-sidebar" id="studentSidebar">
+
+        <div class="student-brand">
+            <h2>HakCode<span>Academy</span></h2>
+            <p>STUDENT PORTAL</p>
+        </div>
+
+        <nav class="student-nav">
+
+            <p class="nav-heading">LEARNING</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-courses.html" class="nav-link active">
+                <i class="fas fa-book-open"></i>
+                <span>My Courses</span>
+            </a>
+
+            <a href="my-lessons.html" class="nav-link">
+                <i class="fas fa-play-circle"></i>
+                <span>My Lessons</span>
+            </a>
+
+            <a href="my-progress.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="certificates.html" class="nav-link">
+                <i class="fas fa-certificate"></i>
+                <span>Certificates</span>
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="student-sidebar-bottom">
+            <a href="../index.html" class="nav-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="#" class="nav-link logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="student-main">
+
+        <!-- TOPBAR -->
+        <header class="student-topbar">
+
+            <div class="student-topbar-left">
+
+                <button class="student-menu-toggle" id="menuToggle"
+                        aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>My Courses</h2>
+                    <p>Explore and continue your learning journey</p>
+                </div>
+
+            </div>
+
+            <div class="student-topbar-right">
+
+                <button class="student-notification" aria-label="Notifications">
+                    <i class="far fa-bell"></i>
+                    <span></span>
+                </button>
+
+                <div class="student-profile-mini">
+                    <div class="student-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4>Student Name</h4>
+                        <span>Student</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="courses-content">
+
+            <div class="courses-heading">
+                <div>
+                    <h2>My Learning Courses</h2>
+                    <p>Access your enrolled courses and track your learning progress.</p>
+                </div>
+
+                <a href="../index.html#courses" class="browse-courses-btn">
+                    <i class="fas fa-search"></i>
+                    Browse Courses
+                </a>
+            </div>
+
+
+            <!-- COURSE STATISTICS -->
+            <div class="course-stats">
+
+                <div class="course-stat-card">
+                    <div class="course-stat-icon blue">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <p>Enrolled Courses</p>
+                        <h3 id="totalCourses">0</h3>
+                    </div>
+                </div>
+
+                <div class="course-stat-card">
+                    <div class="course-stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <p>Completed</p>
+                        <h3 id="completedCourses">0</h3>
+                    </div>
+                </div>
+
+                <div class="course-stat-card">
+                    <div class="course-stat-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <p>In Progress</p>
+                        <h3 id="inProgressCourses">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="courses-toolbar">
+
+                <div>
+                    <h3>My Enrolled Courses</h3>
+                    <p>All courses assigned to your account.</p>
+                </div>
+
+                <div class="course-filters">
+
+                    <div class="course-search">
+                        <i class="fas fa-search"></i>
+                        <input type="search" id="courseSearch"
+                               placeholder="Search courses...">
+                    </div>
+
+                    <select id="courseStatusFilter">
+                        <option value="all">All Courses</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- COURSE GRID -->
+            <div class="student-course-grid" id="courseGrid">
+
+                <!-- Courses are loaded here -->
+
+            </div>
+
+            <div class="courses-empty" id="coursesEmpty">
+                <i class="fas fa-book-open"></i>
+                <h3>No courses found</h3>
+                <p>You have no courses matching this search.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const courseGrid = document.getElementById("courseGrid");
+    const coursesEmpty = document.getElementById("coursesEmpty");
+    const courseSearch = document.getElementById("courseSearch");
+    const courseStatusFilter = document.getElementById("courseStatusFilter");
+
+    /*
+       DEMO DATA:
+       Later these courses will come from Spring Boot API
+       through the student's enrollment records.
+    */
+
+    const courses = [
+        {
+            id: 1,
+            title: "Web Development",
+            category: "Web Design",
+            instructor: "HakCode Instructor",
+            description: "Learn HTML, CSS and JavaScript to build modern websites.",
+            progress: 65,
+            lessons: 20,
+            completedLessons: 13,
+            status: "In Progress",
+            icon: "fa-code",
+            color: "blue"
+        },
+        {
+            id: 2,
+            title: "Java Programming",
+            category: "Programming",
+            instructor: "HakCode Instructor",
+            description: "Learn Java programming fundamentals and object-oriented programming.",
+            progress: 40,
+            lessons: 25,
+            completedLessons: 10,
+            status: "In Progress",
+            icon: "fa-coffee",
+            color: "orange"
+        },
+        {
+            id: 3,
+            title: "Database Management",
+            category: "Database",
+            instructor: "HakCode Instructor",
+            description: "Understand databases, SQL queries and data management.",
+            progress: 100,
+            lessons: 15,
+            completedLessons: 15,
+            status: "Completed",
+            icon: "fa-database",
+            color: "green"
+        }
+    ];
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function updateStats() {
+        document.getElementById("totalCourses").textContent = courses.length;
+
+        document.getElementById("completedCourses").textContent =
+            courses.filter(course => course.status === "Completed").length;
+
+        document.getElementById("inProgressCourses").textContent =
+            courses.filter(course => course.status === "In Progress").length;
+    }
+
+    function renderCourses() {
+
+        const searchValue = courseSearch.value.trim().toLowerCase();
+        const selectedStatus = courseStatusFilter.value;
+
+        const filteredCourses = courses.filter(course => {
+
+            const matchesSearch =
+                course.title.toLowerCase().includes(searchValue) ||
+                course.category.toLowerCase().includes(searchValue) ||
+                course.instructor.toLowerCase().includes(searchValue);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                course.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        courseGrid.innerHTML = "";
+
+        filteredCourses.forEach(course => {
+
+            const card = document.createElement("article");
+            card.className = "student-course-card";
+
+            card.innerHTML = `
+                <div class="course-card-banner ${escapeHTML(course.color)}">
+                    <div class="course-banner-icon">
+                        <i class="fas ${escapeHTML(course.icon)}"></i>
+                    </div>
+
+                    <span class="course-category">
+                        ${escapeHTML(course.category)}
+                    </span>
+                </div>
+
+                <div class="course-card-body">
+
+                    <div class="course-card-status ${
+                        course.status === "Completed"
+                            ? "completed"
+                            : "in-progress"
+                    }">
+                        <span></span>
+                        ${escapeHTML(course.status)}
+                    </div>
+
+                    <h3>${escapeHTML(course.title)}</h3>
+
+                    <p class="course-description">
+                        ${escapeHTML(course.description)}
+                    </p>
+
+                    <div class="course-instructor">
+                        <i class="fas fa-user-tie"></i>
+                        <span>${escapeHTML(course.instructor)}</span>
+                    </div>
+
+                    <div class="course-progress-heading">
+                        <span>Course Progress</span>
+                        <strong>${course.progress}%</strong>
+                    </div>
+
+                    <div class="course-progress-bar">
+                        <div style="width: ${course.progress}%"></div>
+                    </div>
+
+                    <div class="course-card-meta">
+                        <span>
+                            <i class="fas fa-book-open"></i>
+                            ${course.completedLessons}/${course.lessons} Lessons
+                        </span>
+
+                        <span>
+                            <i class="fas fa-chart-line"></i>
+                            ${course.progress}% Complete
+                        </span>
+                    </div>
+
+                    <a href="my-lessons.html?course=${course.id}"
+                       class="continue-course-btn">
+                        ${course.status === "Completed"
+                            ? "Review Course"
+                            : "Continue Learning"}
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            `;
+
+            courseGrid.appendChild(card);
+        });
+
+        coursesEmpty.style.display =
+            filteredCourses.length === 0 ? "block" : "none";
+    }
+
+    courseSearch.addEventListener("input", renderCourses);
+    courseStatusFilter.addEventListener("change", renderCourses);
+
+    // Mobile sidebar
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("studentSidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+    });
+
+    // Logout placeholder
+    document.getElementById("logoutBtn").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        if (confirm("Are you sure you want to logout?")) {
+            window.location.href = "../index.html";
+        }
+    });
+
+    updateStats();
+    renderCourses();
+
+});
+</script>
+
+</body>
+</html>

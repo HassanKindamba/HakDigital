@@ -1,0 +1,1140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Students | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/student.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>HakCode <span>Academy</span></h2>
+            <p>ADMIN PANEL</p>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="menu-link">
+                <i class="fas fa-book"></i>
+                <span>Courses</span>
+            </a>
+
+            <a href="students.html" class="menu-link active">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="#" class="menu-link">
+                <i class="fas fa-file-video"></i>
+                <span>Lessons</span>
+            </a>
+
+            <a href="#" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Enrollments</span>
+            </a>
+
+            <a href="users.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Users</span>
+            </a>
+
+            <p class="menu-heading">SYSTEM</p>
+
+            <a href="#" class="menu-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="../login.html" class="menu-link logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>HakDigital</p>
+            <small>Building the Digital Future.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Manage Students</h2>
+                    <p>Register and manage academy students</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                </button>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+
+                    <div class="admin-info">
+                        <h4>Administrator</h4>
+                        <span>Super Admin</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STUDENT CONTENT -->
+        <section class="dashboard-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>Students</h1>
+                    <p>Manage all registered students in HakCode Academy.</p>
+                </div>
+
+                <button class="add-student-btn" id="openStudentModal">
+                    <i class="fas fa-plus"></i>
+                    Add New Student
+                </button>
+
+            </div>
+
+
+            <!-- STUDENT SUMMARY -->
+            <div class="student-summary">
+
+                <div class="student-summary-card">
+                    <i class="fas fa-users"></i>
+
+                    <div>
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">0</h2>
+                    </div>
+                </div>
+
+                <div class="student-summary-card">
+                    <i class="fas fa-user-check"></i>
+
+                    <div>
+                        <p>Active Students</p>
+                        <h2 id="activeStudents">0</h2>
+                    </div>
+                </div>
+
+                <div class="student-summary-card">
+                    <i class="fas fa-user-clock"></i>
+
+                    <div>
+                        <p>Inactive Students</p>
+                        <h2 id="inactiveStudents">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT TABLE -->
+            <div class="student-table-section">
+
+                <div class="student-table-heading">
+
+                    <div>
+                        <h2>All Students</h2>
+                        <p>View and manage registered academy students.</p>
+                    </div>
+
+                    <!-- SEARCH AND STATUS FILTER -->
+                    <div class="student-table-filters">
+
+                        <div class="student-search-box">
+                            <i class="fas fa-search"></i>
+
+                            <input
+                                type="search"
+                                id="studentSearch"
+                                placeholder="Search students..."
+                            >
+                        </div>
+
+                        <select id="statusFilter" aria-label="Filter students by status">
+
+                            <option value="All">All Students</option>
+
+                            <option value="Active">Active Students</option>
+
+                            <option value="Inactive">Inactive Students</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Course</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p class="student-empty-message" id="studentEmptyMessage" hidden>
+                    No students found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<div class="student-modal-overlay" id="studentModal">
+
+    <div class="student-modal">
+
+        <div class="student-modal-heading">
+
+            <div>
+                <h2 id="studentModalTitle">Add New Student</h2>
+                <p>Enter the student information below.</p>
+            </div>
+
+            <button type="button"
+                    id="closeStudentModal"
+                    class="student-close-modal"
+                    aria-label="Close modal">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="studentForm">
+
+            <div class="student-form-group">
+                <label for="studentName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter student full name"
+                    required
+                >
+            </div>
+
+
+            <div class="student-form-group">
+                <label for="studentEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="studentEmail"
+                    placeholder="example@email.com"
+                    required
+                >
+            </div>
+
+
+            <div class="student-form-group">
+                <label for="studentPhone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="studentPhone"
+                    placeholder="Enter phone number"
+                    required
+                >
+            </div>
+
+
+            <div class="student-form-group">
+                <label for="studentCourse">Course</label>
+
+                <select id="studentCourse" required>
+
+                    <option value="">Select course</option>
+
+                    <option value="Java Programming">Java Programming</option>
+
+                    <option value="Web Development">Web Development</option>
+
+                    <option value="Database Management">Database Management</option>
+
+                    <option value="Networking">Networking</option>
+
+                    <option value="Cybersecurity">Cybersecurity</option>
+
+                </select>
+            </div>
+
+
+            <div class="student-form-group">
+                <label for="studentStatus">Status</label>
+
+                <select id="studentStatus" required>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+
+            <div class="student-modal-actions">
+
+                <button type="button"
+                        class="student-cancel-btn"
+                        id="cancelStudentModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-student-btn">
+                    Save Student
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ======================================
+// MOBILE SIDEBAR
+// ======================================
+
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+
+menuToggle.addEventListener("click", function () {
+    sidebar.classList.toggle("show");
+});
+
+
+// ======================================
+// DEFAULT STUDENT DATA
+// ======================================
+
+const defaultStudents = [
+
+    {
+        id: 1,
+        name: "John Developer",
+        email: "john@example.com",
+        phone: "+255712345678",
+        course: "Java Programming",
+        status: "Active"
+    },
+
+    {
+        id: 2,
+        name: "Mary Student",
+        email: "mary@example.com",
+        phone: "+255713456789",
+        course: "Web Development",
+        status: "Active"
+    },
+
+    {
+        id: 3,
+        name: "David Programmer",
+        email: "david@example.com",
+        phone: "+255714567890",
+        course: "Database Management",
+        status: "Inactive"
+    }
+
+];
+
+
+// ======================================
+// DATE FUNCTIONS
+// ======================================
+
+function getCurrentDate() {
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+function formatDate(date) {
+
+    if (!date) return "-";
+
+    const parts = String(date).split("-");
+
+    if (parts.length !== 3) return date;
+
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+
+}
+
+
+// ======================================
+// LOAD STUDENTS
+// ======================================
+
+let students;
+
+try {
+
+    students = JSON.parse(
+        localStorage.getItem("hakcodeStudents")
+    );
+
+} catch (error) {
+
+    students = null;
+
+}
+
+
+if (!Array.isArray(students)) {
+
+    students = defaultStudents;
+
+}
+
+
+// ======================================
+// STUDENT ID GENERATOR
+// ======================================
+
+function generateStudentCode() {
+
+    const existingNumbers = students.map(student => {
+
+        const match = String(student.studentCode || "")
+            .match(/^HCA-(\d+)$/);
+
+        return match ? Number(match[1]) : 0;
+
+    });
+
+    const nextNumber = Math.max(0, ...existingNumbers) + 1;
+
+    return `HCA-${String(nextNumber).padStart(4, "0")}`;
+
+}
+
+
+// ======================================
+// MIGRATE OLD STUDENT DATA
+// ======================================
+
+let dataUpdated = false;
+
+students.forEach(student => {
+
+    if (!student.studentCode) {
+
+        student.studentCode = generateStudentCode();
+
+        dataUpdated = true;
+
+    }
+
+    if (!student.registrationDate) {
+
+        student.registrationDate = getCurrentDate();
+
+        dataUpdated = true;
+
+    }
+
+});
+
+
+if (dataUpdated || !localStorage.getItem("hakcodeStudents")) {
+
+    localStorage.setItem(
+        "hakcodeStudents",
+        JSON.stringify(students)
+    );
+
+}
+
+
+let editingStudentId = null;
+
+
+// ======================================
+// ELEMENT REFERENCES
+// ======================================
+
+const studentTableBody =
+    document.getElementById("studentTableBody");
+
+const studentForm =
+    document.getElementById("studentForm");
+
+const studentModal =
+    document.getElementById("studentModal");
+
+const studentSearch =
+    document.getElementById("studentSearch");
+
+const statusFilter =
+    document.getElementById("statusFilter");
+
+const studentEmptyMessage =
+    document.getElementById("studentEmptyMessage");
+
+
+// ======================================
+// SAVE STUDENTS
+// ======================================
+
+function saveStudents() {
+
+    localStorage.setItem(
+        "hakcodeStudents",
+        JSON.stringify(students)
+    );
+
+}
+
+
+// ======================================
+// DISPLAY STUDENTS
+// SEARCH + STATUS FILTER
+// ======================================
+
+function displayStudents(
+    searchTerm = "",
+    selectedStatus = "All"
+) {
+
+    studentTableBody.innerHTML = "";
+
+    const normalizedSearch = searchTerm.trim().toLowerCase();
+
+
+    const filteredStudents = students.filter(student => {
+
+        // SEARCH
+        const searchableValues = [
+
+            student.studentCode,
+            student.name,
+            student.email,
+            student.phone,
+            student.course,
+            student.registrationDate,
+            formatDate(student.registrationDate),
+            student.status
+
+        ];
+
+        const matchesSearch = searchableValues.some(value =>
+
+            String(value || "")
+                .toLowerCase()
+                .includes(normalizedSearch)
+
+        );
+
+
+        // STATUS FILTER
+        const matchesStatus =
+
+            selectedStatus === "All" ||
+
+            student.status === selectedStatus;
+
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+
+    // DISPLAY MATCHING STUDENTS
+    filteredStudents.forEach(student => {
+
+        const row = document.createElement("tr");
+
+
+        // STUDENT ID
+        const idCell = document.createElement("td");
+
+        idCell.textContent = student.studentCode;
+
+
+        // STUDENT NAME
+        const nameCell = document.createElement("td");
+
+        nameCell.textContent = student.name;
+
+
+        // EMAIL
+        const emailCell = document.createElement("td");
+
+        emailCell.textContent = student.email;
+
+
+        // PHONE
+        const phoneCell = document.createElement("td");
+
+        phoneCell.textContent = student.phone;
+
+
+        // COURSE
+        const courseCell = document.createElement("td");
+
+        courseCell.textContent = student.course;
+
+
+        // REGISTRATION DATE
+        const dateCell = document.createElement("td");
+
+        dateCell.textContent =
+            formatDate(student.registrationDate);
+
+
+        // STATUS
+        const statusCell = document.createElement("td");
+
+        const statusBadge = document.createElement("span");
+
+        statusBadge.className =
+
+            student.status === "Active"
+
+                ? "status active-status"
+
+                : "status inactive-status";
+
+
+        statusBadge.textContent = student.status;
+
+        statusCell.appendChild(statusBadge);
+
+
+        // ACTIONS
+        const actionsCell = document.createElement("td");
+
+
+        // EDIT BUTTON
+        const editButton = document.createElement("button");
+
+        editButton.type = "button";
+
+        editButton.className = "student-edit-btn";
+
+        editButton.innerHTML = '<i class="fas fa-edit"></i>';
+
+        editButton.setAttribute("aria-label", "Edit student");
+
+        editButton.addEventListener("click", () => {
+
+            editStudent(student.id);
+
+        });
+
+
+        // DELETE BUTTON
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+
+        deleteButton.className = "student-delete-btn";
+
+        deleteButton.innerHTML = '<i class="fas fa-trash"></i>';
+
+        deleteButton.setAttribute("aria-label", "Delete student");
+
+        deleteButton.addEventListener("click", () => {
+
+            deleteStudent(student.id);
+
+        });
+
+
+        actionsCell.append(editButton, deleteButton);
+
+
+        // APPEND ALL CELLS
+        row.append(
+
+            idCell,
+            nameCell,
+            emailCell,
+            phoneCell,
+            courseCell,
+            dateCell,
+            statusCell,
+            actionsCell
+
+        );
+
+
+        studentTableBody.appendChild(row);
+
+    });
+
+
+    // EMPTY MESSAGE
+    studentEmptyMessage.hidden =
+        filteredStudents.length > 0;
+
+
+    // UPDATE SUMMARY
+    updateStudentSummary();
+
+}
+
+
+// ======================================
+// APPLY SEARCH AND FILTER
+// ======================================
+
+function applyStudentFilters() {
+
+    displayStudents(
+
+        studentSearch.value,
+
+        statusFilter.value
+
+    );
+
+}
+
+
+// ======================================
+// UPDATE STUDENT SUMMARY
+// ======================================
+
+function updateStudentSummary() {
+
+    document.getElementById("totalStudents").textContent =
+
+        students.length;
+
+
+    document.getElementById("activeStudents").textContent =
+
+        students.filter(student =>
+
+            student.status === "Active"
+
+        ).length;
+
+
+    document.getElementById("inactiveStudents").textContent =
+
+        students.filter(student =>
+
+            student.status === "Inactive"
+
+        ).length;
+
+}
+
+
+// ======================================
+// OPEN MODAL
+// ======================================
+
+function openStudentModal() {
+
+    studentModal.classList.add("show");
+
+}
+
+
+// ======================================
+// CLOSE MODAL
+// ======================================
+
+function closeStudentModal() {
+
+    studentModal.classList.remove("show");
+
+    studentForm.reset();
+
+    editingStudentId = null;
+
+    document.getElementById("studentModalTitle").textContent =
+
+        "Add New Student";
+
+}
+
+
+// ======================================
+// OPEN ADD STUDENT MODAL
+// ======================================
+
+document.getElementById("openStudentModal")
+    .addEventListener("click", function () {
+
+        closeStudentModal();
+
+        openStudentModal();
+
+    });
+
+
+// ======================================
+// CLOSE MODAL BUTTONS
+// ======================================
+
+document.getElementById("closeStudentModal")
+    .addEventListener("click", closeStudentModal);
+
+
+document.getElementById("cancelStudentModal")
+    .addEventListener("click", closeStudentModal);
+
+
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+studentModal.addEventListener("click", function(event) {
+
+    if (event.target === studentModal) {
+
+        closeStudentModal();
+
+    }
+
+});
+
+
+// CLOSE MODAL WITH ESCAPE KEY
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeStudentModal();
+
+    }
+
+});
+
+
+// ======================================
+// SAVE STUDENT
+// ADD + EDIT
+// ======================================
+
+studentForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const name =
+        document.getElementById("studentName").value.trim();
+
+    const email =
+        document.getElementById("studentEmail").value.trim();
+
+    const phone =
+        document.getElementById("studentPhone").value.trim();
+
+    const course =
+        document.getElementById("studentCourse").value;
+
+    const status =
+        document.getElementById("studentStatus").value;
+
+
+    // VALIDATION
+    if (!name || !email || !phone || !course || !status) {
+
+        alert("Please fill in all student details.");
+
+        return;
+
+    }
+
+
+    // CHECK DUPLICATE EMAIL
+    const duplicate = students.some(student =>
+
+        String(student.email || "").toLowerCase() ===
+        email.toLowerCase() &&
+
+        student.id !== editingStudentId
+
+    );
+
+
+    if (duplicate) {
+
+        alert("A student with this email already exists.");
+
+        return;
+
+    }
+
+
+    // EDIT EXISTING STUDENT
+    if (editingStudentId !== null) {
+
+        const student = students.find(student =>
+
+            student.id === editingStudentId
+
+        );
+
+
+        if (!student) return;
+
+
+        student.name = name;
+
+        student.email = email;
+
+        student.phone = phone;
+
+        student.course = course;
+
+        student.status = status;
+
+    }
+
+
+    // ADD NEW STUDENT
+    else {
+
+        const newStudent = {
+
+            id: Date.now(),
+
+            studentCode: generateStudentCode(),
+
+            name: name,
+
+            email: email,
+
+            phone: phone,
+
+            course: course,
+
+            registrationDate: getCurrentDate(),
+
+            status: status
+
+        };
+
+
+        students.push(newStudent);
+
+    }
+
+
+    // SAVE DATA
+    saveStudents();
+
+
+    // REFRESH TABLE WITH CURRENT SEARCH AND FILTER
+    applyStudentFilters();
+
+
+    // CLOSE MODAL
+    closeStudentModal();
+
+});
+
+
+// ======================================
+// EDIT STUDENT
+// ======================================
+
+function editStudent(id) {
+
+    const student = students.find(student =>
+
+        student.id === id
+
+    );
+
+
+    if (!student) return;
+
+
+    editingStudentId = id;
+
+
+    document.getElementById("studentName").value =
+        student.name;
+
+    document.getElementById("studentEmail").value =
+        student.email;
+
+    document.getElementById("studentPhone").value =
+        student.phone;
+
+    document.getElementById("studentCourse").value =
+        student.course;
+
+    document.getElementById("studentStatus").value =
+        student.status;
+
+
+    document.getElementById("studentModalTitle").textContent =
+
+        "Edit Student";
+
+
+    openStudentModal();
+
+}
+
+
+// ======================================
+// DELETE STUDENT
+// ======================================
+
+function deleteStudent(id) {
+
+    const student = students.find(student =>
+
+        student.id === id
+
+    );
+
+
+    if (!student) return;
+
+
+    const confirmed = confirm(
+
+        "Are you sure you want to delete " +
+
+        student.name +
+
+        " (" + student.studentCode + ")?"
+
+    );
+
+
+    if (!confirmed) return;
+
+
+    students = students.filter(student =>
+
+        student.id !== id
+
+    );
+
+
+    saveStudents();
+
+
+    // KEEP CURRENT SEARCH AND FILTER
+    applyStudentFilters();
+
+}
+
+
+// ======================================
+// SEARCH STUDENTS
+// ======================================
+
+studentSearch.addEventListener("input", function() {
+
+    applyStudentFilters();
+
+});
+
+
+// ======================================
+// STATUS FILTER
+// ======================================
+
+statusFilter.addEventListener("change", function() {
+
+    applyStudentFilters();
+
+});
+
+
+// ======================================
+// INITIAL DISPLAY
+// ======================================
+
+displayStudents();
+
+</script>
+
+</body>
+</html>

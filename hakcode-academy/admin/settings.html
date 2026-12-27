@@ -1,0 +1,1068 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/settings.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>HakCode<span>Academy</span></h2>
+            <p>ADMINISTRATION</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="menu-link">
+                <i class="fas fa-book"></i>
+                <span>Courses</span>
+            </a>
+
+            <a href="student.html" class="menu-link">
+                <i class="fas fa-user-graduate"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="lessons.html" class="menu-link">
+                <i class="fas fa-play-circle"></i>
+                <span>Lessons</span>
+            </a>
+
+            <a href="enrollments.html" class="menu-link">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Enrollments</span>
+            </a>
+
+            <a href="users.html" class="menu-link">
+                <i class="fas fa-user-check"></i>
+                <span>Users</span>
+            </a>
+
+            <p class="menu-heading">SYSTEM</p>
+
+            <a href="settings.html" class="menu-link active">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="#" class="menu-link logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle menu">
+
+                    <i class="fas fa-bars"></i>
+
+                </button>
+
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your academy system preferences</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="admin-info">
+                        <h4>Administrator</h4>
+                        <span>System Admin</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="dashboard-content settings-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h2>System Settings</h2>
+                    <p>Configure and manage your HakCode Academy system.</p>
+                </div>
+
+                <div class="settings-heading-icon">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+
+            </div>
+
+
+            <!-- SETTINGS NAVIGATION -->
+            <div class="settings-layout">
+
+                <aside class="settings-navigation">
+
+                    <h3>Settings Menu</h3>
+
+                    <a href="#academySettings" class="settings-nav-link active">
+                        <i class="fas fa-school"></i>
+                        <span>Academy Information</span>
+                    </a>
+
+                    <a href="#profileSettings" class="settings-nav-link">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin Profile</span>
+                    </a>
+
+                    <a href="#securitySettings" class="settings-nav-link">
+                        <i class="fas fa-lock"></i>
+                        <span>Security</span>
+                    </a>
+
+                    <a href="#notificationSettings" class="settings-nav-link">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </a>
+
+                    <a href="#systemSettings" class="settings-nav-link">
+                        <i class="fas fa-desktop"></i>
+                        <span>System Preferences</span>
+                    </a>
+
+                </aside>
+
+
+                <!-- SETTINGS FORMS -->
+                <div class="settings-main">
+
+
+                    <!-- ACADEMY INFORMATION -->
+                    <section class="settings-card" id="academySettings">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-section-icon blue">
+                                <i class="fas fa-school"></i>
+                            </div>
+
+                            <div>
+                                <h3>Academy Information</h3>
+                                <p>Manage your academy's basic information.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="settings-card-body">
+
+                            <div class="form-group">
+                                <label for="academyName">Academy Name</label>
+
+                                <input type="text"
+                                       id="academyName"
+                                       placeholder="HakCode Academy"
+                                       required>
+                            </div>
+
+                            <div class="form-row">
+
+                                <div class="form-group">
+                                    <label for="academyEmail">Academy Email</label>
+
+                                    <input type="email"
+                                           id="academyEmail"
+                                           placeholder="info@hakcodeacademy.com">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="academyPhone">Phone Number</label>
+
+                                    <input type="tel"
+                                           id="academyPhone"
+                                           placeholder="+255 700 000 000">
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="academyWebsite">Website URL</label>
+
+                                <input type="url"
+                                       id="academyWebsite"
+                                       placeholder="https://www.hakcodeacademy.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="academyAddress">Academy Address</label>
+
+                                <input type="text"
+                                       id="academyAddress"
+                                       placeholder="Enter academy address">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="academyDescription">About Academy</label>
+
+                                <textarea id="academyDescription"
+                                          rows="4"
+                                          placeholder="Write something about your academy..."></textarea>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ADMIN PROFILE -->
+                    <section class="settings-card" id="profileSettings">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-section-icon purple">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+
+                            <div>
+                                <h3>Administrator Profile</h3>
+                                <p>Manage administrator account information.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="settings-card-body">
+
+                            <div class="profile-preview">
+
+                                <div class="profile-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+
+                                <div>
+                                    <h4 id="profilePreviewName">Administrator</h4>
+                                    <p>System Administrator</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-row">
+
+                                <div class="form-group">
+                                    <label for="adminName">Full Name</label>
+
+                                    <input type="text"
+                                           id="adminName"
+                                           placeholder="Administrator"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="adminEmail">Email Address</label>
+
+                                    <input type="email"
+                                           id="adminEmail"
+                                           placeholder="admin@example.com"
+                                           required>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="adminUsername">Username</label>
+
+                                <input type="text"
+                                       id="adminUsername"
+                                       placeholder="admin">
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SECURITY -->
+                    <section class="settings-card" id="securitySettings">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-section-icon orange">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+
+                            <div>
+                                <h3>Security Settings</h3>
+                                <p>Manage your account security preferences.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="settings-card-body">
+
+                            <div class="security-notice">
+                                <i class="fas fa-info-circle"></i>
+
+                                <p>
+                                    Password changes in this demonstration are
+                                    stored locally. Connect a secure backend
+                                    authentication system before using this
+                                    feature with real accounts.
+                                </p>
+                            </div>
+
+                            <form id="passwordForm">
+
+                                <div class="form-group">
+
+                                    <label for="currentPassword">
+                                        Current Password
+                                    </label>
+
+                                    <div class="password-field">
+
+                                        <input type="password"
+                                               id="currentPassword"
+                                               placeholder="Enter current password">
+
+                                        <button type="button"
+                                                class="password-toggle"
+                                                data-target="currentPassword"
+                                                aria-label="Show password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-row">
+
+                                    <div class="form-group">
+
+                                        <label for="newPassword">
+                                            New Password
+                                        </label>
+
+                                        <div class="password-field">
+
+                                            <input type="password"
+                                                   id="newPassword"
+                                                   placeholder="Enter new password">
+
+                                            <button type="button"
+                                                    class="password-toggle"
+                                                    data-target="newPassword"
+                                                    aria-label="Show password">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label for="confirmPassword">
+                                            Confirm New Password
+                                        </label>
+
+                                        <div class="password-field">
+
+                                            <input type="password"
+                                                   id="confirmPassword"
+                                                   placeholder="Confirm new password">
+
+                                            <button type="button"
+                                                    class="password-toggle"
+                                                    data-target="confirmPassword"
+                                                    aria-label="Show password">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="btn-secondary">
+                                    <i class="fas fa-key"></i>
+                                    Update Password
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- NOTIFICATIONS -->
+                    <section class="settings-card" id="notificationSettings">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-section-icon green">
+                                <i class="fas fa-bell"></i>
+                            </div>
+
+                            <div>
+                                <h3>Notification Preferences</h3>
+                                <p>Choose which notifications you want to receive.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="settings-card-body">
+
+                            <div class="setting-option">
+
+                                <div>
+                                    <h4>New Student Registration</h4>
+                                    <p>Receive notifications when a student registers.</p>
+                                </div>
+
+                                <label class="switch">
+                                    <input type="checkbox" id="notifyStudents">
+                                    <span class="slider"></span>
+                                </label>
+
+                            </div>
+
+
+                            <div class="setting-option">
+
+                                <div>
+                                    <h4>New Course Enrollment</h4>
+                                    <p>Receive notifications when students enroll.</p>
+                                </div>
+
+                                <label class="switch">
+                                    <input type="checkbox" id="notifyEnrollments">
+                                    <span class="slider"></span>
+                                </label>
+
+                            </div>
+
+
+                            <div class="setting-option">
+
+                                <div>
+                                    <h4>Payment Notifications</h4>
+                                    <p>Receive notifications about payment activities.</p>
+                                </div>
+
+                                <label class="switch">
+                                    <input type="checkbox" id="notifyPayments">
+                                    <span class="slider"></span>
+                                </label>
+
+                            </div>
+
+
+                            <div class="setting-option">
+
+                                <div>
+                                    <h4>System Updates</h4>
+                                    <p>Receive important system update notifications.</p>
+                                </div>
+
+                                <label class="switch">
+                                    <input type="checkbox" id="notifyUpdates">
+                                    <span class="slider"></span>
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SYSTEM PREFERENCES -->
+                    <section class="settings-card" id="systemSettings">
+
+                        <div class="settings-card-header">
+
+                            <div class="settings-section-icon red">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+
+                            <div>
+                                <h3>System Preferences</h3>
+                                <p>Customize general system behavior.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="settings-card-body">
+
+                            <div class="form-row">
+
+                                <div class="form-group">
+                                    <label for="systemLanguage">Language</label>
+
+                                    <select id="systemLanguage">
+                                        <option value="English">English</option>
+                                        <option value="Swahili">Swahili</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="dateFormat">Date Format</label>
+
+                                    <select id="dateFormat">
+                                        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+
+                            <div class="setting-option">
+
+                                <div>
+                                    <h4>Maintenance Mode</h4>
+                                    <p>Indicate that the academy system is under maintenance.</p>
+                                </div>
+
+                                <label class="switch">
+                                    <input type="checkbox" id="maintenanceMode">
+                                    <span class="slider"></span>
+                                </label>
+
+                            </div>
+
+
+                            <div class="setting-option">
+
+                                <div>
+                                    <h4>Allow Student Registration</h4>
+                                    <p>Control whether new students can register.</p>
+                                </div>
+
+                                <label class="switch">
+                                    <input type="checkbox" id="allowRegistration">
+                                    <span class="slider"></span>
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ACTIONS -->
+                    <div class="settings-actions">
+
+                        <button type="button"
+                                class="btn-reset"
+                                id="resetSettings">
+                            <i class="fas fa-undo"></i>
+                            Reset Changes
+                        </button>
+
+                        <button type="button"
+                                class="btn-primary"
+                                id="saveSettings">
+                            <i class="fas fa-save"></i>
+                            Save All Changes
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const SETTINGS_KEY = "hakcodeSettings";
+    const PASSWORD_KEY = "hakcodeAdminPassword";
+
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+
+    const saveButton = document.getElementById("saveSettings");
+    const resetButton = document.getElementById("resetSettings");
+
+    const passwordForm = document.getElementById("passwordForm");
+
+
+    // DEFAULT SETTINGS
+    const defaultSettings = {
+
+        academyName: "HakCode Academy",
+        academyEmail: "",
+        academyPhone: "",
+        academyWebsite: "",
+        academyAddress: "",
+        academyDescription: "",
+
+        adminName: "Administrator",
+        adminEmail: "",
+        adminUsername: "admin",
+
+        notifyStudents: true,
+        notifyEnrollments: true,
+        notifyPayments: true,
+        notifyUpdates: true,
+
+        systemLanguage: "English",
+        dateFormat: "DD/MM/YYYY",
+
+        maintenanceMode: false,
+        allowRegistration: true
+
+    };
+
+
+    // READ SETTINGS
+    function readSettings() {
+
+        try {
+
+            const stored = JSON.parse(
+                localStorage.getItem(SETTINGS_KEY)
+            );
+
+            return {
+                ...defaultSettings,
+                ...(stored && typeof stored === "object" ? stored : {})
+            };
+
+        } catch (error) {
+
+            return { ...defaultSettings };
+
+        }
+
+    }
+
+
+    let settings = readSettings();
+
+
+    // FORM FIELD IDS
+    const textFields = [
+
+        "academyName",
+        "academyEmail",
+        "academyPhone",
+        "academyWebsite",
+        "academyAddress",
+        "academyDescription",
+
+        "adminName",
+        "adminEmail",
+        "adminUsername",
+
+        "systemLanguage",
+        "dateFormat"
+
+    ];
+
+
+    const checkboxFields = [
+
+        "notifyStudents",
+        "notifyEnrollments",
+        "notifyPayments",
+        "notifyUpdates",
+
+        "maintenanceMode",
+        "allowRegistration"
+
+    ];
+
+
+    // LOAD SETTINGS INTO FORM
+    function loadSettings() {
+
+        textFields.forEach(id => {
+
+            const field = document.getElementById(id);
+
+            if (field) {
+                field.value = settings[id] ?? "";
+            }
+
+        });
+
+
+        checkboxFields.forEach(id => {
+
+            const field = document.getElementById(id);
+
+            if (field) {
+                field.checked = Boolean(settings[id]);
+            }
+
+        });
+
+
+        updateProfilePreview();
+
+    }
+
+
+    // UPDATE PROFILE PREVIEW
+    function updateProfilePreview() {
+
+        const name = document.getElementById("adminName").value.trim();
+
+        document.getElementById("profilePreviewName").textContent =
+            name || "Administrator";
+
+    }
+
+
+    document.getElementById("adminName")
+        .addEventListener("input", updateProfilePreview);
+
+
+    // COLLECT SETTINGS
+    function collectSettings() {
+
+        const data = {};
+
+
+        textFields.forEach(id => {
+
+            data[id] = document.getElementById(id).value.trim();
+
+        });
+
+
+        checkboxFields.forEach(id => {
+
+            data[id] = document.getElementById(id).checked;
+
+        });
+
+
+        return data;
+
+    }
+
+
+    // SAVE SETTINGS
+    saveButton.addEventListener("click", function () {
+
+        const data = collectSettings();
+
+
+        if (!data.academyName) {
+
+            alert("Academy name is required.");
+
+            document.getElementById("academyName").focus();
+
+            return;
+
+        }
+
+
+        if (!data.adminName || !data.adminEmail) {
+
+            alert("Administrator name and email are required.");
+
+            document.getElementById("adminName").focus();
+
+            return;
+
+        }
+
+
+        localStorage.setItem(
+            SETTINGS_KEY,
+            JSON.stringify(data)
+        );
+
+
+        settings = data;
+
+        updateProfilePreview();
+
+
+        alert("Settings saved successfully!");
+
+    });
+
+
+    // RESET SETTINGS
+    resetButton.addEventListener("click", function () {
+
+        const confirmed = confirm(
+            "Are you sure you want to reset all settings to their default values?"
+        );
+
+
+        if (!confirmed) return;
+
+
+        settings = { ...defaultSettings };
+
+        loadSettings();
+
+
+        localStorage.setItem(
+            SETTINGS_KEY,
+            JSON.stringify(settings)
+        );
+
+
+        alert("Settings have been reset successfully!");
+
+    });
+
+
+    // PASSWORD UPDATE
+    passwordForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+
+        const currentPassword =
+            document.getElementById("currentPassword").value;
+
+        const newPassword =
+            document.getElementById("newPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+
+            alert("Please complete all password fields.");
+
+            return;
+
+        }
+
+
+        const storedPassword =
+            localStorage.getItem(PASSWORD_KEY);
+
+
+        if (storedPassword === null) {
+
+            alert(
+                "Password management requires a backend authentication system. No password has been changed."
+            );
+
+            return;
+
+        }
+
+
+        if (currentPassword !== storedPassword) {
+
+            alert("Current password is incorrect.");
+
+            return;
+
+        }
+
+
+        if (newPassword.length < 8) {
+
+            alert("New password must contain at least 8 characters.");
+
+            return;
+
+        }
+
+
+        if (newPassword !== confirmPassword) {
+
+            alert("New passwords do not match.");
+
+            return;
+
+        }
+
+
+        alert(
+            "Password changes are not enabled in this frontend demonstration. Please connect the secure backend authentication service."
+        );
+
+        passwordForm.reset();
+
+    });
+
+
+    // SHOW / HIDE PASSWORD
+    document.querySelectorAll(".password-toggle")
+        .forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const targetId = this.dataset.target;
+
+                const input = document.getElementById(targetId);
+
+                const icon = this.querySelector("i");
+
+
+                if (input.type === "password") {
+
+                    input.type = "text";
+
+                    icon.classList.remove("fa-eye");
+
+                    icon.classList.add("fa-eye-slash");
+
+                } else {
+
+                    input.type = "password";
+
+                    icon.classList.remove("fa-eye-slash");
+
+                    icon.classList.add("fa-eye");
+
+                }
+
+            });
+
+        });
+
+
+    // SETTINGS NAVIGATION ACTIVE STATE
+    const navigationLinks =
+        document.querySelectorAll(".settings-nav-link");
+
+
+    navigationLinks.forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            navigationLinks.forEach(item =>
+                item.classList.remove("active")
+            );
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+
+    // MOBILE SIDEBAR
+    menuToggle.addEventListener("click", function () {
+
+        sidebar.classList.toggle("show");
+
+    });
+
+
+    // CLOSE SIDEBAR WHEN CLICKING OUTSIDE
+    document.addEventListener("click", function (event) {
+
+        if (
+            window.innerWidth <= 768 &&
+            sidebar.classList.contains("show") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+
+            sidebar.classList.remove("show");
+
+        }
+
+    });
+
+
+    // LOGOUT
+    document.getElementById("logoutBtn")
+        .addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            const confirmed = confirm(
+                "Are you sure you want to leave the administration area?"
+            );
+
+            if (confirmed) {
+
+                window.location.href = "../index.html";
+
+            }
+
+        });
+
+
+    // INITIAL LOAD
+    loadSettings();
+
+});
+
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Lessons | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/student-dashboard.css">
+    <link rel="stylesheet" href="../assets/css/student-lessons.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="student-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="student-sidebar" id="studentSidebar">
+
+        <div class="student-brand">
+            <h2>HakCode<span>Academy</span></h2>
+            <p>STUDENT PORTAL</p>
+        </div>
+
+        <nav class="student-nav">
+
+            <p class="nav-heading">LEARNING</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-courses.html" class="nav-link">
+                <i class="fas fa-book-open"></i>
+                <span>My Courses</span>
+            </a>
+
+            <a href="my-lessons.html" class="nav-link active">
+                <i class="fas fa-play-circle"></i>
+                <span>My Lessons</span>
+            </a>
+
+            <a href="my-progress.html" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>My Progress</span>
+            </a>
+
+            <a href="certificates.html" class="nav-link">
+                <i class="fas fa-certificate"></i>
+                <span>Certificates</span>
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="student-sidebar-bottom">
+
+            <a href="../index.html" class="nav-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="#" class="nav-link logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="student-main">
+
+        <!-- TOPBAR -->
+        <header class="student-topbar">
+
+            <div class="student-topbar-left">
+
+                <button class="student-menu-toggle" id="menuToggle"
+                        aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>My Lessons</h2>
+                    <p>Learn step by step and complete your lessons</p>
+                </div>
+
+            </div>
+
+            <div class="student-topbar-right">
+
+                <button class="student-notification" aria-label="Notifications">
+                    <i class="far fa-bell"></i>
+                    <span></span>
+                </button>
+
+                <div class="student-profile-mini">
+                    <div class="student-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4>Student Name</h4>
+                        <span>Student</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- LESSON CONTENT -->
+        <section class="lessons-content">
+
+            <div class="lessons-heading">
+                <div>
+                    <h2>Learning Center</h2>
+                    <p>Choose a course and continue where you left off.</p>
+                </div>
+
+                <a href="my-courses.html" class="back-courses-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    My Courses
+                </a>
+            </div>
+
+
+            <!-- COURSE SELECTOR -->
+            <div class="lesson-course-toolbar">
+
+                <div class="course-selector">
+                    <label for="courseSelect">Select Course</label>
+
+                    <select id="courseSelect">
+                        <option value="1">Web Development</option>
+                        <option value="2">Java Programming</option>
+                        <option value="3">Database Management</option>
+                    </select>
+                </div>
+
+                <div class="lesson-search">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="lessonSearch"
+                           placeholder="Search lessons...">
+                </div>
+
+            </div>
+
+
+            <!-- COURSE SUMMARY -->
+            <div class="lesson-summary">
+
+                <div class="summary-course-icon" id="summaryIcon">
+                    <i class="fas fa-code"></i>
+                </div>
+
+                <div class="summary-course-info">
+                    <span class="summary-label">CURRENT COURSE</span>
+                    <h3 id="summaryCourseName">Web Development</h3>
+                    <p id="summaryCourseDescription">
+                        Learn how to build modern websites.
+                    </p>
+                </div>
+
+                <div class="summary-progress">
+
+                    <div class="summary-progress-text">
+                        <span>Course Progress</span>
+                        <strong id="summaryProgressText">0%</strong>
+                    </div>
+
+                    <div class="summary-progress-track">
+                        <div id="summaryProgressBar"></div>
+                    </div>
+
+                    <small id="summaryLessonCount">0 of 0 lessons completed</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- LESSON WORKSPACE -->
+            <div class="lesson-workspace">
+
+                <!-- LESSON LIST -->
+                <aside class="lesson-list-panel">
+
+                    <div class="lesson-list-header">
+                        <div>
+                            <h3>Course Content</h3>
+                            <p id="lessonListCount">0 lessons</p>
+                        </div>
+
+                        <i class="fas fa-list-ul"></i>
+                    </div>
+
+                    <div class="lesson-list" id="lessonList">
+                        <!-- Lessons generated by JavaScript -->
+                    </div>
+
+                    <div class="lesson-list-empty" id="lessonListEmpty">
+                        <i class="fas fa-search"></i>
+                        <p>No lessons found.</p>
+                    </div>
+
+                </aside>
+
+
+                <!-- LESSON VIEWER -->
+                <div class="lesson-viewer" id="lessonViewer">
+
+                    <div class="lesson-welcome" id="lessonWelcome">
+
+                        <div class="welcome-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+
+                        <h2>Welcome to Your Learning Space</h2>
+
+                        <p>
+                            Select a lesson from the course content list
+                            to start learning.
+                        </p>
+
+                    </div>
+
+
+                    <div class="lesson-details" id="lessonDetails">
+
+                        <div class="lesson-video-area" id="lessonVideoArea">
+                            <div class="video-placeholder">
+                                <i class="fas fa-play-circle"></i>
+                                <p>Lesson content</p>
+                            </div>
+                        </div>
+
+                        <div class="lesson-detail-body">
+
+                            <div class="lesson-detail-heading">
+
+                                <div>
+                                    <span class="current-lesson-label"
+                                          id="currentLessonNumber">
+                                        LESSON 01
+                                    </span>
+
+                                    <h2 id="currentLessonTitle">
+                                        Lesson Title
+                                    </h2>
+                                </div>
+
+                                <span class="lesson-duration"
+                                      id="currentLessonDuration">
+                                    <i class="far fa-clock"></i>
+                                    10 min
+                                </span>
+
+                            </div>
+
+                            <div class="lesson-description">
+                                <h3>About This Lesson</h3>
+                                <p id="currentLessonDescription"></p>
+                            </div>
+
+                            <div class="lesson-material" id="lessonMaterial">
+                                <h3>Lesson Notes</h3>
+                                <div id="currentLessonContent"></div>
+                            </div>
+
+                            <div class="lesson-viewer-actions">
+
+                                <button class="previous-lesson-btn"
+                                        id="previousLessonBtn">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Previous
+                                </button>
+
+                                <button class="complete-lesson-btn"
+                                        id="completeLessonBtn">
+                                    <i class="fas fa-check"></i>
+                                    Mark as Completed
+                                </button>
+
+                                <button class="next-lesson-btn"
+                                        id="nextLessonBtn">
+                                    Next Lesson
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const PROGRESS_KEY = "hakcodeStudentLessonProgress";
+
+    const courses = {
+        1: {
+            title: "Web Development",
+            description: "Learn HTML, CSS and JavaScript to build modern websites.",
+            icon: "fa-code",
+            lessons: [
+                {
+                    id: "web-1",
+                    title: "Introduction to Web Development",
+                    duration: "10 min",
+                    description: "Understand what web development is and how websites work.",
+                    content: `
+                        <p>Web development is the process of creating websites and web applications.</p>
+                        <p>It commonly involves three important technologies:</p>
+                        <ul>
+                            <li><strong>HTML:</strong> Defines the structure of a webpage.</li>
+                            <li><strong>CSS:</strong> Controls the appearance and layout.</li>
+                            <li><strong>JavaScript:</strong> Adds interaction and dynamic behavior.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "web-2",
+                    title: "HTML Fundamentals",
+                    duration: "15 min",
+                    description: "Learn the basic structure and elements of an HTML document.",
+                    content: `
+                        <p>HTML stands for HyperText Markup Language.</p>
+                        <p>It provides the structure of a webpage using elements such as headings, paragraphs, links and images.</p>
+                        <p>Every standard HTML document contains a document declaration, head section and body section.</p>
+                    `
+                },
+                {
+                    id: "web-3",
+                    title: "HTML Forms and Tables",
+                    duration: "20 min",
+                    description: "Learn how to create forms and organize information using tables.",
+                    content: `
+                        <p>HTML forms collect information from users.</p>
+                        <p>Common form elements include input fields, labels, buttons and select menus.</p>
+                        <p>Tables organize information into rows and columns.</p>
+                    `
+                },
+                {
+                    id: "web-4",
+                    title: "Introduction to CSS",
+                    duration: "18 min",
+                    description: "Understand how CSS styles HTML elements.",
+                    content: `
+                        <p>CSS stands for Cascading Style Sheets.</p>
+                        <p>CSS controls colors, spacing, typography, borders and page layouts.</p>
+                        <p>You can write CSS inline, internally or in an external stylesheet.</p>
+                    `
+                },
+                {
+                    id: "web-5",
+                    title: "CSS Layout and Flexbox",
+                    duration: "25 min",
+                    description: "Create flexible and responsive page layouts.",
+                    content: `
+                        <p>Flexbox is a CSS layout model used to arrange elements in rows or columns.</p>
+                        <p>Important properties include display, justify-content, align-items and flex-direction.</p>
+                    `
+                },
+                {
+                    id: "web-6",
+                    title: "JavaScript Introduction",
+                    duration: "20 min",
+                    description: "Learn variables, data types and basic JavaScript syntax.",
+                    content: `
+                        <p>JavaScript makes webpages interactive.</p>
+                        <p>It supports variables, functions, conditions, loops and events.</p>
+                        <p>JavaScript can respond to user actions such as clicks and form submissions.</p>
+                    `
+                }
+            ]
+        },
+
+        2: {
+            title: "Java Programming",
+            description: "Learn Java programming fundamentals and object-oriented programming.",
+            icon: "fa-coffee",
+            lessons: [
+                {
+                    id: "java-1",
+                    title: "Introduction to Java",
+                    duration: "12 min",
+                    description: "Understand Java and its role in software development.",
+                    content: `
+                        <p>Java is a general-purpose programming language.</p>
+                        <p>It is widely used in backend systems, desktop applications and enterprise software.</p>
+                    `
+                },
+                {
+                    id: "java-2",
+                    title: "Java Installation and Setup",
+                    duration: "15 min",
+                    description: "Understand the JDK and development environment.",
+                    content: `
+                        <p>The JDK provides tools needed to develop Java applications.</p>
+                        <p>An IDE such as IntelliJ IDEA can help you write, run and debug Java programs.</p>
+                    `
+                },
+                {
+                    id: "java-3",
+                    title: "Variables and Data Types",
+                    duration: "20 min",
+                    description: "Learn how Java stores different types of information.",
+                    content: `
+                        <p>Variables store data in a program.</p>
+                        <p>Common Java data types include int, double, boolean and char.</p>
+                        <p>String is commonly used to represent text.</p>
+                    `
+                },
+                {
+                    id: "java-4",
+                    title: "Conditional Statements",
+                    duration: "18 min",
+                    description: "Use if, else and switch to make decisions in Java.",
+                    content: `
+                        <p>Conditional statements allow a program to make decisions.</p>
+                        <p>Java supports if, else if, else and switch statements.</p>
+                    `
+                },
+                {
+                    id: "java-5",
+                    title: "Loops in Java",
+                    duration: "20 min",
+                    description: "Repeat instructions using Java loops.",
+                    content: `
+                        <p>Loops execute a block of code repeatedly.</p>
+                        <p>Java supports for, while and do-while loops.</p>
+                    `
+                }
+            ]
+        },
+
+        3: {
+            title: "Database Management",
+            description: "Understand databases, SQL queries and data management.",
+            icon: "fa-database",
+            lessons: [
+                {
+                    id: "db-1",
+                    title: "Introduction to Databases",
+                    duration: "12 min",
+                    description: "Understand databases and why applications use them.",
+                    content: `
+                        <p>A database is an organized collection of information.</p>
+                        <p>Applications use databases to store, retrieve and manage information.</p>
+                    `
+                },
+                {
+                    id: "db-2",
+                    title: "Relational Database Concepts",
+                    duration: "15 min",
+                    description: "Learn tables, rows, columns and relationships.",
+                    content: `
+                        <p>Relational databases organize data into tables.</p>
+                        <p>Tables contain rows and columns. Relationships connect related records.</p>
+                    `
+                },
+                {
+                    id: "db-3",
+                    title: "Introduction to SQL",
+                    duration: "20 min",
+                    description: "Understand SQL and its main commands.",
+                    content: `
+                        <p>SQL stands for Structured Query Language.</p>
+                        <p>It is used to communicate with relational databases.</p>
+                        <p>Common commands include SELECT, INSERT, UPDATE and DELETE.</p>
+                    `
+                },
+                {
+                    id: "db-4",
+                    title: "Creating Database Tables",
+                    duration: "20 min",
+                    description: "Learn how database tables are structured.",
+                    content: `
+                        <p>CREATE TABLE is used to create a new database table.</p>
+                        <p>Each column has a name and a data type.</p>
+                        <p>Constraints help maintain data integrity.</p>
+                    `
+                }
+            ]
+        }
+    };
+
+
+    // ELEMENTS
+    const courseSelect = document.getElementById("courseSelect");
+    const lessonSearch = document.getElementById("lessonSearch");
+    const lessonList = document.getElementById("lessonList");
+    const lessonListEmpty = document.getElementById("lessonListEmpty");
+
+    const lessonWelcome = document.getElementById("lessonWelcome");
+    const lessonDetails = document.getElementById("lessonDetails");
+
+    const previousBtn = document.getElementById("previousLessonBtn");
+    const nextBtn = document.getElementById("nextLessonBtn");
+    const completeBtn = document.getElementById("completeLessonBtn");
+
+    let currentCourseId = "1";
+    let currentLessonId = null;
+    let progress = loadProgress();
+
+
+    // LOAD SAVED PROGRESS
+    function loadProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+            return saved && typeof saved === "object" ? saved : {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function saveProgress() {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    }
+
+    function getCourse() {
+        return courses[currentCourseId];
+    }
+
+    function getLessons() {
+        return getCourse().lessons;
+    }
+
+    function getCompletedCount() {
+        return getLessons().filter(lesson =>
+            progress[lesson.id] === true
+        ).length;
+    }
+
+
+    // COURSE SUMMARY
+    function renderCourseSummary() {
+
+        const course = getCourse();
+        const lessons = getLessons();
+
+        const completed = getCompletedCount();
+
+        const percentage = lessons.length
+            ? Math.round((completed / lessons.length) * 100)
+            : 0;
+
+        document.getElementById("summaryCourseName").textContent =
+            course.title;
+
+        document.getElementById("summaryCourseDescription").textContent =
+            course.description;
+
+        document.getElementById("summaryIcon").innerHTML =
+            `<i class="fas ${course.icon}"></i>`;
+
+        document.getElementById("summaryProgressText").textContent =
+            percentage + "%";
+
+        document.getElementById("summaryProgressBar").style.width =
+            percentage + "%";
+
+        document.getElementById("summaryLessonCount").textContent =
+            `${completed} of ${lessons.length} lessons completed`;
+    }
+
+
+    // RENDER LESSON LIST
+    function renderLessonList() {
+
+        const lessons = getLessons();
+        const searchTerm = lessonSearch.value.trim().toLowerCase();
+
+        const filteredLessons = lessons.filter(lesson =>
+            lesson.title.toLowerCase().includes(searchTerm)
+        );
+
+        lessonList.innerHTML = "";
+
+        filteredLessons.forEach((lesson, index) => {
+
+            const originalIndex = lessons.findIndex(item =>
+                item.id === lesson.id
+            );
+
+            const completed = progress[lesson.id] === true;
+            const active = currentLessonId === lesson.id;
+
+            const item = document.createElement("button");
+
+            item.type = "button";
+            item.className =
+                "lesson-list-item" +
+                (active ? " active" : "") +
+                (completed ? " completed" : "");
+
+            item.dataset.lessonId = lesson.id;
+
+            item.innerHTML = `
+                <span class="lesson-number">
+                    ${
+                        completed
+                            ? '<i class="fas fa-check"></i>'
+                            : String(originalIndex + 1).padStart(2, "0")
+                    }
+                </span>
+
+                <span class="lesson-list-info">
+                    <strong>${escapeHTML(lesson.title)}</strong>
+                    <small>
+                        <i class="far fa-clock"></i>
+                        ${escapeHTML(lesson.duration)}
+                    </small>
+                </span>
+
+                <span class="lesson-list-status">
+                    <i class="fas ${
+                        completed ? "fa-check-circle" : "fa-play-circle"
+                    }"></i>
+                </span>
+            `;
+
+            lessonList.appendChild(item);
+        });
+
+        document.getElementById("lessonListCount").textContent =
+            `${filteredLessons.length} lessons`;
+
+        lessonListEmpty.style.display =
+            filteredLessons.length === 0 ? "block" : "none";
+    }
+
+
+    // HTML ESCAPING
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+
+    // OPEN LESSON
+    function openLesson(lessonId) {
+
+        const lessons = getLessons();
+        const lesson = lessons.find(item => item.id === lessonId);
+
+        if (!lesson) return;
+
+        currentLessonId = lessonId;
+
+        const lessonIndex = lessons.findIndex(item =>
+            item.id === lessonId
+        );
+
+        lessonWelcome.style.display = "none";
+        lessonDetails.style.display = "block";
+
+        document.getElementById("currentLessonNumber").textContent =
+            `LESSON ${String(lessonIndex + 1).padStart(2, "0")}`;
+
+        document.getElementById("currentLessonTitle").textContent =
+            lesson.title;
+
+        document.getElementById("currentLessonDuration").innerHTML =
+            `<i class="far fa-clock"></i> ${escapeHTML(lesson.duration)}`;
+
+        document.getElementById("currentLessonDescription").textContent =
+            lesson.description;
+
+        document.getElementById("currentLessonContent").innerHTML =
+            lesson.content;
+
+        document.getElementById("lessonVideoArea").innerHTML = `
+            <div class="video-placeholder">
+                <i class="fas fa-book-reader"></i>
+                <h3>${escapeHTML(lesson.title)}</h3>
+                <p>Learning material</p>
+            </div>
+        `;
+
+        const completed = progress[lesson.id] === true;
+
+        completeBtn.innerHTML = completed
+            ? '<i class="fas fa-check-circle"></i> Completed'
+            : '<i class="fas fa-check"></i> Mark as Completed';
+
+        completeBtn.classList.toggle("is-completed", completed);
+
+        previousBtn.disabled = lessonIndex === 0;
+        nextBtn.disabled = lessonIndex === lessons.length - 1;
+
+        renderLessonList();
+    }
+
+
+    // SELECT LESSON
+    lessonList.addEventListener("click", function (event) {
+
+        const item = event.target.closest("[data-lesson-id]");
+
+        if (!item) return;
+
+        openLesson(item.dataset.lessonId);
+    });
+
+
+    // COMPLETE LESSON
+    completeBtn.addEventListener("click", function () {
+
+        if (!currentLessonId) return;
+
+        progress[currentLessonId] = true;
+
+        saveProgress();
+        renderCourseSummary();
+        openLesson(currentLessonId);
+    });
+
+
+    // PREVIOUS LESSON
+    previousBtn.addEventListener("click", function () {
+
+        const lessons = getLessons();
+
+        const currentIndex = lessons.findIndex(lesson =>
+            lesson.id === currentLessonId
+        );
+
+        if (currentIndex > 0) {
+            openLesson(lessons[currentIndex - 1].id);
+        }
+    });
+
+
+    // NEXT LESSON
+    nextBtn.addEventListener("click", function () {
+
+        const lessons = getLessons();
+
+        const currentIndex = lessons.findIndex(lesson =>
+            lesson.id === currentLessonId
+        );
+
+        if (currentIndex < lessons.length - 1) {
+            openLesson(lessons[currentIndex + 1].id);
+        }
+    });
+
+
+    // CHANGE COURSE
+    courseSelect.addEventListener("change", function () {
+
+        currentCourseId = this.value;
+        lessonSearch.value = "";
+
+        const firstLesson = getLessons()[0];
+
+        renderCourseSummary();
+
+        if (firstLesson) {
+            openLesson(firstLesson.id);
+        } else {
+            lessonWelcome.style.display = "block";
+            lessonDetails.style.display = "none";
+        }
+    });
+
+
+    // SEARCH LESSONS
+    lessonSearch.addEventListener("input", renderLessonList);
+
+
+    // READ COURSE FROM URL
+    const params = new URLSearchParams(window.location.search);
+    const requestedCourse = params.get("course");
+
+    if (requestedCourse && courses[requestedCourse]) {
+        currentCourseId = requestedCourse;
+        courseSelect.value = requestedCourse;
+    }
+
+
+    // INITIAL DISPLAY
+    renderCourseSummary();
+    renderLessonList();
+
+    openLesson(getLessons()[0].id);
+
+
+    // SIDEBAR
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("studentSidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+    });
+
+
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        if (confirm("Are you sure you want to logout?")) {
+            window.location.href = "../index.html";
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

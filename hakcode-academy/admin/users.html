@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users | HakCode Academy</title>
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/users.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>HakCode<span>Academy</span></h2>
+            <p>ADMINISTRATION</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="courses.html" class="menu-link">
+                <i class="fas fa-book"></i>
+                <span>Courses</span>
+            </a>
+
+            <a href="student.html" class="menu-link">
+                <i class="fas fa-user-graduate"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="lessons.html" class="menu-link">
+                <i class="fas fa-play-circle"></i>
+                <span>Lessons</span>
+            </a>
+
+            <a href="enrollments.html" class="menu-link">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Enrollments</span>
+            </a>
+
+            <p class="menu-heading">SYSTEM</p>
+
+            <a href="users.html" class="menu-link active">
+                <i class="fas fa-users-cog"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="settings.html" class="menu-link">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../index.html" class="menu-link">
+                <i class="fas fa-globe"></i>
+                <span>Visit Website</span>
+            </a>
+
+            <a href="#" class="menu-link logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Users Management</h2>
+                    <p>Manage system accounts and user roles</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="admin-info">
+                        <h4>Administrator</h4>
+                        <span>System Admin</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="users-page">
+
+            <div class="page-heading">
+
+                <div>
+                    <h2>Users</h2>
+                    <p>Control who can access the HakCode Academy system.</p>
+                </div>
+
+                <button class="btn-primary" id="addUserBtn">
+                    <i class="fas fa-plus"></i>
+                    Add New User
+                </button>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="user-stats">
+
+                <div class="user-stat-card">
+                    <div class="stat-icon total-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <p>Total Users</p>
+                        <h3 id="totalUsers">0</h3>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="stat-icon admin-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <p>Administrators</p>
+                        <h3 id="adminUsers">0</h3>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="stat-icon instructor-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div>
+                        <p>Instructors</p>
+                        <h3 id="instructorUsers">0</h3>
+                    </div>
+                </div>
+
+                <div class="user-stat-card">
+                    <div class="stat-icon student-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <p>Student Accounts</p>
+                        <h3 id="studentUsers">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- USERS TABLE -->
+            <div class="users-card">
+
+                <div class="users-card-header">
+
+                    <div>
+                        <h3>All System Users</h3>
+                        <p>View and manage registered accounts.</p>
+                    </div>
+
+                </div>
+
+                <!-- FILTERS -->
+                <div class="users-toolbar">
+
+                    <div class="user-search">
+                        <i class="fas fa-search"></i>
+                        <input type="search"
+                               id="searchUser"
+                               placeholder="Search by name or email...">
+                    </div>
+
+                    <div class="user-filters">
+
+                        <select id="roleFilter">
+                            <option value="all">All Roles</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Instructor">Instructor</option>
+                            <option value="Student">Student</option>
+                        </select>
+
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+
+                    <table class="users-table">
+
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Date Added</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTableBody">
+                            <!-- JavaScript inserts users here -->
+                        </tbody>
+
+                    </table>
+
+                    <div class="empty-state" id="emptyState">
+                        <i class="fas fa-users"></i>
+                        <h3>No users found</h3>
+                        <p>Try changing your search or add a new user.</p>
+                    </div>
+
+                </div>
+
+                <div class="table-footer">
+                    <p id="userCount">Showing 0 users</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT USER MODAL -->
+<div class="modal-overlay" id="userModal">
+
+    <div class="user-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h3 id="modalTitle">Add New User</h3>
+                <p>Enter the account information below.</p>
+            </div>
+
+            <button class="modal-close" id="closeModal"
+                    aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+
+        </div>
+
+        <form id="userForm">
+
+            <div class="form-group">
+                <label for="userName">Full Name</label>
+                <input type="text"
+                       id="userName"
+                       placeholder="Enter full name"
+                       maxlength="100"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="userEmail">Email Address</label>
+                <input type="email"
+                       id="userEmail"
+                       placeholder="example@email.com"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="userRole">User Role</label>
+                    <select id="userRole" required>
+                        <option value="">Select role</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Instructor">Instructor</option>
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="userStatus">Account Status</label>
+                    <select id="userStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-note">
+                <i class="fas fa-info-circle"></i>
+                This page manages account records only. Login credentials
+                and permissions will be handled securely by the backend.
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn-cancel" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn-primary" id="saveUserBtn">
+                    <i class="fas fa-save"></i>
+                    Save User
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay" id="deleteModal">
+
+    <div class="delete-modal">
+
+        <div class="delete-icon">
+            <i class="fas fa-trash-alt"></i>
+        </div>
+
+        <h3>Delete User?</h3>
+
+        <p>
+            Are you sure you want to delete
+            <strong id="deleteUserName">this user</strong>?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+            <button class="btn-cancel" id="cancelDelete">
+                Cancel
+            </button>
+
+            <button class="btn-delete" id="confirmDelete">
+                <i class="fas fa-trash"></i>
+                Delete User
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Operation successful</span>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const STORAGE_KEY = "hakcodeUsers";
+
+    const userForm = document.getElementById("userForm");
+    const userModal = document.getElementById("userModal");
+    const deleteModal = document.getElementById("deleteModal");
+
+    const tableBody = document.getElementById("usersTableBody");
+    const emptyState = document.getElementById("emptyState");
+
+    const searchInput = document.getElementById("searchUser");
+    const roleFilter = document.getElementById("roleFilter");
+    const statusFilter = document.getElementById("statusFilter");
+
+    let users = loadUsers();
+    let editingUserId = null;
+    let deletingUserId = null;
+
+    function loadUsers() {
+        try {
+            const savedUsers = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            return Array.isArray(savedUsers) ? savedUsers : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveUsers() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+    }
+
+    function createId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+            return window.crypto.randomUUID();
+        }
+
+        return "user-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return entities[char];
+        });
+    }
+
+    function formatDate(dateValue) {
+        if (!dateValue) return "—";
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) return "—";
+
+        return date.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    function getInitials(name) {
+        return String(name || "U")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(part => part.charAt(0).toUpperCase())
+            .join("");
+    }
+
+    function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+        const icon = toast.querySelector("i");
+
+        toastMessage.textContent = message;
+
+        toast.className = "toast show " + type;
+
+        icon.className = type === "error"
+            ? "fas fa-exclamation-circle"
+            : "fas fa-check-circle";
+
+        clearTimeout(showToast.timeout);
+
+        showToast.timeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 3000);
+    }
+
+    function updateStatistics() {
+        document.getElementById("totalUsers").textContent = users.length;
+
+        document.getElementById("adminUsers").textContent =
+            users.filter(user => user.role === "Admin").length;
+
+        document.getElementById("instructorUsers").textContent =
+            users.filter(user => user.role === "Instructor").length;
+
+        document.getElementById("studentUsers").textContent =
+            users.filter(user => user.role === "Student").length;
+    }
+
+    function getRoleClass(role) {
+        const classes = {
+            Admin: "role-admin",
+            Instructor: "role-instructor",
+            Student: "role-student"
+        };
+
+        return classes[role] || "";
+    }
+
+    function renderUsers() {
+
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const selectedRole = roleFilter.value;
+        const selectedStatus = statusFilter.value;
+
+        const filteredUsers = users.filter(user => {
+
+            const matchesSearch =
+                (user.name || "").toLowerCase().includes(searchTerm) ||
+                (user.email || "").toLowerCase().includes(searchTerm);
+
+            const matchesRole =
+                selectedRole === "all" || user.role === selectedRole;
+
+            const matchesStatus =
+                selectedStatus === "all" || user.status === selectedStatus;
+
+            return matchesSearch && matchesRole && matchesStatus;
+        });
+
+        tableBody.innerHTML = "";
+
+        filteredUsers.forEach(user => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>
+                    <div class="user-info-cell">
+                        <div class="user-avatar">
+                            ${escapeHTML(getInitials(user.name))}
+                        </div>
+
+                        <div>
+                            <strong>${escapeHTML(user.name)}</strong>
+                            <span class="user-id">
+                                ${escapeHTML(user.id)}
+                            </span>
+                        </div>
+                    </div>
+                </td>
+
+                <td>${escapeHTML(user.email)}</td>
+
+                <td>
+                    <span class="role-badge ${getRoleClass(user.role)}">
+                        ${escapeHTML(user.role)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="status-badge ${
+                        user.status === "Active" ? "status-active" : "status-inactive"
+                    }">
+                        <span class="status-dot"></span>
+                        ${escapeHTML(user.status)}
+                    </span>
+                </td>
+
+                <td>${formatDate(user.dateAdded)}</td>
+
+                <td>
+                    <div class="action-buttons">
+
+                        <button class="action-btn edit-btn"
+                                data-action="edit"
+                                data-id="${escapeHTML(user.id)}"
+                                title="Edit user"
+                                aria-label="Edit user">
+                            <i class="fas fa-edit"></i>
+                        </button>
+
+                        <button class="action-btn delete-btn"
+                                data-action="delete"
+                                data-id="${escapeHTML(user.id)}"
+                                title="Delete user"
+                                aria-label="Delete user">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+
+                    </div>
+                </td>
+            `;
+
+            tableBody.appendChild(row);
+        });
+
+        emptyState.style.display =
+            filteredUsers.length === 0 ? "block" : "none";
+
+        document.getElementById("userCount").textContent =
+            `Showing ${filteredUsers.length} of ${users.length} users`;
+
+        updateStatistics();
+    }
+
+    function openAddModal() {
+
+        editingUserId = null;
+
+        userForm.reset();
+
+        document.getElementById("modalTitle").textContent = "Add New User";
+        document.getElementById("saveUserBtn").innerHTML =
+            '<i class="fas fa-save"></i> Save User';
+
+        document.getElementById("userStatus").value = "Active";
+
+        userModal.classList.add("show");
+        document.getElementById("userName").focus();
+    }
+
+    function openEditModal(userId) {
+
+        const user = users.find(item => item.id === userId);
+
+        if (!user) return;
+
+        editingUserId = userId;
+
+        document.getElementById("userName").value = user.name;
+        document.getElementById("userEmail").value = user.email;
+        document.getElementById("userRole").value = user.role;
+        document.getElementById("userStatus").value = user.status;
+
+        document.getElementById("modalTitle").textContent = "Edit User";
+        document.getElementById("saveUserBtn").innerHTML =
+            '<i class="fas fa-save"></i> Update User';
+
+        userModal.classList.add("show");
+    }
+
+    function closeUserModal() {
+        userModal.classList.remove("show");
+        userForm.reset();
+        editingUserId = null;
+    }
+
+    function closeDeleteModal() {
+        deleteModal.classList.remove("show");
+        deletingUserId = null;
+    }
+
+    document.getElementById("addUserBtn").addEventListener("click", openAddModal);
+
+    document.getElementById("closeModal").addEventListener("click", closeUserModal);
+    document.getElementById("cancelModal").addEventListener("click", closeUserModal);
+
+    userForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("userName").value.trim();
+        const email = document.getElementById("userEmail").value.trim().toLowerCase();
+        const role = document.getElementById("userRole").value;
+        const status = document.getElementById("userStatus").value;
+
+        if (!name || !email || !role || !status) {
+            showToast("Please fill in all required fields.", "error");
+            return;
+        }
+
+        const duplicateEmail = users.some(user =>
+            user.email.toLowerCase() === email &&
+            user.id !== editingUserId
+        );
+
+        if (duplicateEmail) {
+            showToast("This email address is already registered.", "error");
+            return;
+        }
+
+        if (editingUserId) {
+
+            users = users.map(user => {
+
+                if (user.id !== editingUserId) return user;
+
+                return {
+                    ...user,
+                    name,
+                    email,
+                    role,
+                    status
+                };
+            });
+
+            saveUsers();
+            closeUserModal();
+            renderUsers();
+
+            showToast("User updated successfully.");
+
+        } else {
+
+            const newUser = {
+                id: createId(),
+                name,
+                email,
+                role,
+                status,
+                dateAdded: new Date().toISOString()
+            };
+
+            users.unshift(newUser);
+
+            saveUsers();
+            closeUserModal();
+            renderUsers();
+
+            showToast("New user added successfully.");
+        }
+
+    });
+
+    tableBody.addEventListener("click", function (event) {
+
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const userId = button.dataset.id;
+        const action = button.dataset.action;
+
+        if (action === "edit") {
+            openEditModal(userId);
+        }
+
+        if (action === "delete") {
+
+            const user = users.find(item => item.id === userId);
+
+            if (!user) return;
+
+            deletingUserId = userId;
+
+            document.getElementById("deleteUserName").textContent = user.name;
+
+            deleteModal.classList.add("show");
+        }
+
+    });
+
+    document.getElementById("cancelDelete").addEventListener("click", closeDeleteModal);
+
+    document.getElementById("confirmDelete").addEventListener("click", function () {
+
+        if (!deletingUserId) return;
+
+        users = users.filter(user => user.id !== deletingUserId);
+
+        saveUsers();
+        closeDeleteModal();
+        renderUsers();
+
+        showToast("User deleted successfully.");
+    });
+
+    searchInput.addEventListener("input", renderUsers);
+    roleFilter.addEventListener("change", renderUsers);
+    statusFilter.addEventListener("change", renderUsers);
+
+    // Close modals when clicking outside
+    userModal.addEventListener("click", function (event) {
+        if (event.target === userModal) closeUserModal();
+    });
+
+    deleteModal.addEventListener("click", function (event) {
+        if (event.target === deleteModal) closeDeleteModal();
+    });
+
+    // Sidebar toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+    });
+
+    // Logout placeholder
+    document.getElementById("logoutBtn").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const confirmed = confirm("Are you sure you want to leave the admin panel?");
+
+        if (confirmed) {
+            window.location.href = "../index.html";
+        }
+    });
+
+    // Initial display
+    renderUsers();
+
+});
+</script>
+
+</body>
+</html>
